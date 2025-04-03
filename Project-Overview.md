@@ -13,3 +13,8 @@ The framework includes scripts to automate dependency building, test execution, 
 * Supports multi-machine testing via loopback or networked clients.
 
 * Parses results into structured CSVs for analysis or visualisation.
+
+## Project Development
+For details on the project's development and upcoming features, see the project's GitHub Projects page:
+
+[PQC-Evaluation-Tools Project Page](https://github.com/users/crt26/projects/2)
