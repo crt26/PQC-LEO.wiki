@@ -3,6 +3,7 @@
 ### General Information
 - [Wiki Home](https://github.com/crt26/pqc-evaluation-tools/wiki)
 - [Project Overview](https://github.com/crt26/pqc-evaluation-tools/wiki/Project-Overview)
+- [Project Disclaimer](https://github.com/crt26/pqc-evaluation-tools/wiki/Project-Disclaimer)
 - [Helpful External Documentation](https://github.com/crt26/pqc-evaluation-tools/wiki/Helpful-External-Documentation)
 
 ### Installation Guides
