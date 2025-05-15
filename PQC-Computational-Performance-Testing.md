@@ -3,6 +3,8 @@ This page provides instructions for running the automated computational benchmar
 
 The tool outputs raw performance metrics in CSV and text formats, which are later parsed using Python scripts for easier interpretation and analysis.
 
+**Notice:** The HQC KEM algorithms are disabled by default in recent Liboqs versions due to a disclosed IND-CCA2 vulnerability. For benchmarking purposes, the setup process includes an optional flag to enable HQC, accompanied by a user confirmation prompt and warning. For instructions on enabling HQC, see the [Advanced Setup Configuration Guide](https://github.com/crt26/pqc-evaluation-tools/wiki/Advanced-Setup-Configuration-Guide), and refer to the [Disclaimer Page](https://github.com/crt26/pqc-evaluation-tools/wiki/Project-Disclaimer) for more information on this issue.
+
 ## Conducting PQC Computational Performance Testing
 ### Starting the Automated Tests
 The automated Liboqs test script is located in the `scripts/testing-scripts` directory and can be launched using the following commands:

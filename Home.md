@@ -1,15 +1,18 @@
 # PQC-Evaluation-Tools Wiki Page
 Welcome to the PQC-Evaluation-Tools Wiki! This wiki serves as a comprehensive resource for understanding, installing, and utilising the tools provided in this project. It also contains useful information for those who wish to contribute to the project or work on their own forked version.
 
-This information can also be found within the project's main [README](https://github.com/crt26/pqc-evaluation-tools/blob/main/README.md) file alonside and the [docs](https://github.com/crt26/pqc-evaluation-tools/tree/main/docs) directory. If you're using the development branch, please note that its documentation may differ and is not reflected in this wiki. Refer to the branch-specific docs instead.
+This information can also be found within the project's main [README](https://github.com/crt26/pqc-evaluation-tools/blob/main/README.md) file alongside and the [docs](https://github.com/crt26/pqc-evaluation-tools/tree/main/docs) directory. If you're using the development branch, please note that its documentation may differ and is not reflected in this wiki. Refer to the branch-specific docs instead.
 
 If you need further assistance, feel free to post a question or topic in the [Discussions](https://github.com/crt26/pqc-evaluation-tools/discussions) section or create an issue on the project's GitHub page. 😊
 
 ## Wiki Contents
 
+
 ### General Information
 - [Wiki Home](https://github.com/crt26/pqc-evaluation-tools/wiki)
 - [Project Overview](https://github.com/crt26/pqc-evaluation-tools/wiki/Project-Overview)
+- [Project Disclaimer](https://github.com/crt26/pqc-evaluation-tools/wiki/Project-Disclaimer)
+- [Project Licence and Third‐Party Software](https://github.com/crt26/pqc-evaluation-tools/wiki/Project-Licence-and-Third%E2%80%90Party-Software)
 - [Helpful External Documentation](https://github.com/crt26/pqc-evaluation-tools/wiki/Helpful-External-Documentation)
 
 ### Installation Guides

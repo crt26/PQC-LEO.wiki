@@ -68,4 +68,9 @@ touch .pqc_eval_dir_marker.tmp
 ```
 
 ## Optional Setup Flags
-For advanced setup options, including `safe-mode` for using the last tested versions of the dependency libraries, custom OpenSSL `speed.c` limits, and additional build features, please refer to the [Advanced Setup Configuration Guide](https://github.com/crt26/pqc-evaluation-tools/wiki/Advanced-Setup-Configuration-Guide) page.
+For advanced setup options, including:
+- `safe-mode` for using the last tested versions of the dependency libraries,
+- Custom OpenSSL `speed.c` limits, 
+- Enabling HQC algorithms in Liboqs
+ 
+Please refer to the [Advanced Setup Configuration Guide](https://github.com/crt26/pqc-evaluation-tools/wiki/Advanced-Setup-Configuration-Guide) page.

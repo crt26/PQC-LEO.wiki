@@ -12,14 +12,11 @@ The testing tools are located in the `scripts/test-scripts` directory and are fu
 ## Liboqs Performance Testing
 This tool benchmarks CPU and memory usage for various PQC algorithms supported by the Liboqs library. It produces detailed performance metrics for each tested algorithm.
 
-The test script can be executed using the following command:
-```
-./full-liboqs-test.sh
-```
-
 For detailed usage instructions, please refer to following wiki page:
 
 [PQC Computational Performance Testing](https://github.com/crt26/pqc-evaluation-tools/wiki/PQC-Computational-Performance-Testing)
+
+**Note:** HQC KEM algorithms are disabled by default in the latest Liboqs version due to a known vulnerability. The main setup script provides an option to enable HQC for benchmarking if required. Please refer to the [Advanced Setup Configuration Guide](https://github.com/crt26/pqc-evaluation-tools/wiki/Advanced-Setup-Configuration-Guide) page for further details.
 
 ## OQS-Provider TLS Performance Testing
 This tool is focused on benchmarking the performance of PQC and Hybrid-PQC algorithms when integrated within OpenSSL (3.4.1) via the OQS-Provider library.
