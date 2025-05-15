@@ -4,8 +4,8 @@ This page outlines the optional flags and configuration options that can be pass
 The main setup supports the following advanced configurations when called:
 
 - Safe Setup
-
 - Manually Adjusting OpenSSL's speed Tool Hardcoded Limits
+- Enabling HQC KEM Algorithms in Liboqs
 
 ## Safe Setup
 If you encounter compatibility issues with the latest versions of the OQS libraries, you can use **Safe Setup mode**, which installs the last known working versions tested with this project.
