@@ -33,6 +33,12 @@ For detailed usage instructions, please refer to following wiki page:
 
 [PQC TLS Performance Testing](https://github.com/crt26/pqc-evaluation-tools/wiki/PQC-TLS-Performance-Testing)
 
+**Note:** The following signature algorithms are excluded from the automated TLS benchmarking due to known incompatibilities with [RFC 8446](https://datatracker.ietf.org/doc/html/rfc8446):
+- UOV-based schemes (e.g., OV_Is, OV_III, and their hybrid variants)
+- CROSSrsdp256small
+
+These algorithms remain available for computational benchmarking using the Liboqs tools.
+
 ## Testing Output Files
 After the testing has been completed, unparsed results will be stored in the `test-data/up-results` directory:
 
