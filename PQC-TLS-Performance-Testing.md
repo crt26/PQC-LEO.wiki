@@ -5,6 +5,13 @@ It tests TLS handshakes with various combinations of Post-Quantum Cryptography (
 
 The relevant PQC TLS Performance testing scripts can be found in the `scripts/test-scripts` directory from the project's root.
 
+**Note:** The following signature algorithms are excluded from the automated TLS benchmarking due to known incompatibilities with [RFC 8446](https://datatracker.ietf.org/doc/html/rfc8446):
+
+- UOV-based schemes (e.g., OV_Is, OV_III, and their hybrid variants)
+- CROSSrsdp256small
+
+These algorithms remain available for computational benchmarking using the Liboqs tools.
+
 ## Usage Guides
 To conduct the PQC TLS performance testing using the OpenSSL(3.4.1) and OQS-Provider libraries, please refer to the following wiki pages:
 
