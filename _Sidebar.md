@@ -4,6 +4,7 @@
 - [Wiki Home](https://github.com/crt26/pqc-evaluation-tools/wiki)
 - [Project Overview](https://github.com/crt26/pqc-evaluation-tools/wiki/Project-Overview)
 - [Project Disclaimer](https://github.com/crt26/pqc-evaluation-tools/wiki/Project-Disclaimer)
+- [Project Licence and Third‐Party Software](https://github.com/crt26/pqc-evaluation-tools/wiki/Project-Licence-and-Third%E2%80%90Party-Software)
 - [Helpful External Documentation](https://github.com/crt26/pqc-evaluation-tools/wiki/Helpful-External-Documentation)
 
 ### Installation Guides
