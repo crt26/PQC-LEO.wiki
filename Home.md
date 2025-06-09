@@ -1,12 +1,5 @@
 # PQC-Evaluation-Tools Wiki Page
 
-## Wiki NOTICE!!!
-The project’s documentation has undergone significant updates in the latest release, and the wiki is currently being revised to reflect these changes. As a result, some wiki content may be outdated or inaccurate.
-
-In the meantime, please refer to the up-to-date [project documentation](https://github.com/crt26/pqc-evaluation-tools#internal-project-documentation-) for accurate information and usage instructions.
-
-This notice will be removed once the wiki update is complete. We appreciate your understanding and patience during this process.
-
 ## Wiki Overview
 Welcome to the PQC-Evaluation-Tools Wiki! This wiki serves as a comprehensive resource for understanding, installing, and utilising the tools provided in this project. It also contains useful information for those who wish to contribute to the project or work on their own forked version.
 
