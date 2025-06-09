@@ -1,7 +1,7 @@
 ## Description of Post-Quantum Cryptographic Operations
 Post-Quantum Cryptography (PQC) algorithms are separated into two categories: Digital Signature Schemes and Key Encapsulation Mechanisms (KEMs). Each category has three cryptographic operations defining the algorithm’s core functionality.
 
-This page provides a brief overview of these operations to support the performance metrics descriptions detailed later in this document.
+This page provides a brief overview of these operations to support the performance metrics descriptions detailed later in the subsequent performance metric guide pages.
 
 ### Digital Signature Operations
 

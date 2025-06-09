@@ -27,8 +27,15 @@
   - [PQC Computational Performance Metrics](https://github.com/crt26/pqc-evaluation-tools/wiki/PQC-Computational-Performance-Metrics)
   - [PQC TLS Performance Metrics](https://github.com/crt26/pqc-evaluation-tools/wiki/PQC-TLS-Performance-Metrics)
 
+### Supported Cryptographic Algorithms
+- [Algorithm Support Overview](https://github.com/crt26/pqc-evaluation-tools/wiki/Algorithm-Support-Overview)
+  - [Liboqs Algorithm Support](https://github.com/crt26/pqc-evaluation-tools/wiki/Liboqs-Algorithm-Support)
+  - [OpenSSL Algorithm Support](https://github.com/crt26/pqc-evaluation-tools/wiki/OpenSSL-Algorithm-Support)
+  - [OQS-Provider Algorithm Support](https://github.com/crt26/pqc-evaluation-tools/wiki/OQS-Provider-Algorithm-Support)
+
 ### Developer Information
 - [Project Directory Structure](https://github.com/crt26/pqc-evaluation-tools/wiki/Project-Directory-Structure)
+- [Project Dependencies](https://github.com/crt26/pqc-evaluation-tools/wiki/Project-Dependencies)
 - [Project Scripts](https://github.com/crt26/pqc-evaluation-tools/wiki/Project-Scripts)
   - [Project Utility Scripts](https://github.com/crt26/pqc-evaluation-tools/wiki/Project-Utility-Scripts)
   - [Liboqs Performance Scripts](https://github.com/crt26/pqc-evaluation-tools/wiki/Automated-Performance-Testing-Scripts)

@@ -12,16 +12,15 @@ Below is a set of links to external documentation that may be beneficial when us
 - [Liboqs GitHub Page](https://github.com/open-quantum-safe/liboqs)
 - [Latest Liboqs Release Notes](https://github.com/open-quantum-safe/liboqs/blob/main/RELEASE.md)
 
-
 ### OQS-Provider Documentation
 - [OQS-Provider Webpage](https://openquantumsafe.org/applications/tls.html#oqs-openssl-provider)
 - [OQS-Provider GitHub Page](https://github.com/open-quantum-safe/oqs-provider)
 - [Latest OQS-Provider Release Notes](https://github.com/open-quantum-safe/oqs-provider/blob/main/RELEASE.md)
 
 ## OpenSSL and TLS Documentation
-- [OpenSSL(3.4.1) Documentation](https://docs.openssl.org/3.4/)
+- [OpenSSL(3.5.0) Release](https://github.com/openssl/openssl/releases/tag/openssl-3.5.0)
+- [OpenSSL(3.5.0) Documentation](https://docs.openssl.org/3.5/)
 - [TLS 1.3 RFC 8446](https://www.rfc-editor.org/rfc/rfc8446)
-
 
 ## Valgrind Documentation
 - [Valgrind Webpage](https://valgrind.org/)

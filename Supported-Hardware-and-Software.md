@@ -1,25 +1,38 @@
+## Support Overview
+This page summarises the environments, libraries, and cryptographic algorithms supported by the PQC-Evaluation-Tools project. It is intended to give users and contributors a quick reference for compatibility and implementation scope.
+
+This includes:
+
+- Supported hardware architectures and operating systems
+- Pinned (last-tested) versions of core cryptographic dependencies
+- Supported PQC and classical algorithms, including any exclusions
+
 ## Supported Hardware and Operating Systems
 This page outlines the hardware and software the project currently supports.
 
-The automated testing tool is currently only supported to run in the following environments:
+The automated testing tool is currently only supported in the following environments:
 
 - x86 Linux Machines using a Debian-based operating system
-- ARM Linux devices using a 64-bit Debian based Operating System
-- Windows systems, if used **only** for parsing raw performance results
+- ARM Linux devices using a 64-bit Debian-based Operating System
 
-## Tested Dependency Libraries
+## Tested Cryptographic Dependency Libraries
 This version of the repository has been fully tested with the following library versions:
 
-- Liboqs Version 0.13.0
+- Liboqs Version: Post-0.13.0 commit **†**
 
-- OQS Provider Version 0.8.0
+- OQS-Provider Version 0.9.0
 
-- OpenSSL Version 3.4.1
+- OpenSSL Version 3.5.0
 
-The repository is configured to pull the latest versions of the OQS projects while maintaining the listed OpenSSL version. This ensures support for the most up-to-date algorithms available from the OQS project. The setup process includes handling changes in the OQS libraries and helping maintain compatibility as updates are released.
+By default, this repository is configured to use the **last tested versions** of the OQS libraries. This helps ensure that all automation scripts operate reliably with known working versions. The listed OpenSSL version remains fixed at 3.5.0 to maintain compatibility with the OQS-Provider and the project's performance testing tools. 
 
-However, as the OQS libraries are still developing projects, if any major changes have occurred to their code bases, this project's automation scripts may not be able to accommodate this. If this does happen, please report an issue to this repositories GitHub page where it will be addressed as soon as possible. In the meantime, it is possible to change the versions of the OQS libraries used by the benchmarking suite. This is detailed further in the [Installation Instructions](https://github.com/crt26/pqc-evaluation-tools/wiki/Installation-Instructions) section.
+While this setup maximises reliability, users who need access to more recent updates may configure the setup process accordingly. However, please note that the OQS libraries are still in active development, and upstream changes may occasionally break compatibility with this project’s automation scripts. This is detailed further in the [Installation Instructions](https://github.com/crt26/pqc-evaluation-tools/wiki/Installation-Instructions) page.
 
-> **Notice 1:** The HQC KEM algorithms are disabled by default in recent Liboqs versions due to a disclosed IND-CCA2 vulnerability. For benchmarking purposes, the setup process includes an optional flag to enable HQC, accompanied by a user confirmation prompt and warning. For instructions on enabling HQC, see the [Advanced Setup Configuration Guide](https://github.com/crt26/pqc-evaluation-tools/wiki/Advanced-Setup-Configuration-Guide), and refer to the [Disclaimer Page](https://github.com/crt26/pqc-evaluation-tools/wiki/Project-Disclaimer) for more information on this issue.
+If any such issues arise, please report them to this repository’s GitHub Issues page so they can be addressed promptly. Instructions for modifying the library versions used by the benchmarking suite are provided in the Installation Instructions section.
 
-> **Notice 2:** Memory profiling for Falcon algorithm variants is currently non-functional on **ARM** systems due to issues with the scheme and the Valgrind Massif tool. Please see the [bug report](https://github.com/open-quantum-safe/liboqs/issues/1761) for details. Testing and parsing remain fully functional for all other algorithms.
+**†** For information on the specific commits used for the last tested versions of the dependency libraries, see the [Project Dependencies](https://github.com/crt26/pqc-evaluation-tools/wiki/Project-Dependencies) page.
+
+## Supported Cryptographic Algorithms
+For further information on the classical and PQC algorithms this project provides support for, including information on any exclusions, please refer to the following wiki page:
+
+[Algorithm Support Overview](https://github.com/crt26/pqc-evaluation-tools/wiki/Algorithm-Support-Overview)

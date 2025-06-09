@@ -1,25 +1,27 @@
 ## Included Automated Testing Tools
-This page provides a high-level overview of the automated benchmarking tools included in the project which are located in the `scripts/test-scripts` directory.
+This page provides a high-level overview of the automated benchmarking tools included in the PQC-Evaluation-Tools project.
 
-The project provides two categories of automated benchmarking:
+The repository provides two categories of automated PQC benchmarking:
 
-- **Liboqs Performance Testing** - Used for gathering PQC computational performance data
+- **Computational Performance Testing** – Benchmarks the standalone performance of PQC cryptographic operations, gathering data on CPU and memory usage.
 
-- **OQS-Provider TLS Performance Testing** - Used for gathering PQC TLS 1.3 networking performance benchmarking when integrated into OpenSSL 3.4.1
+- **TLS Performance Testing** – Benchmarks PQC, Hybrid-PQC, and classic algorithms integrated into the TLS 1.3 protocol, including handshake and cryptographic operation performance.
 
-The testing tools are located in the `scripts/test-scripts` directory and are fully automated. The tools support multi-machine testing, with the option to assign a machine ID when executing the testing scripts.
+The testing tools are located in the `scripts/test_scripts` directory and are fully automated. The tools support assigning custom machine-IDs to the gathered results to make it easy to compare performance on differing systems.
 
-## Liboqs Performance Testing
+**Notice:** The HQC KEM algorithms are disabled by default in recent versions of both Liboqs and the OQS-Provider, due to their current implementations not conforming to the latest specification, which includes important security fixes. For benchmarking purposes, the setup process includes an optional flag to enable HQC in these libraries, accompanied by a user confirmation prompt and warning. Enabling HQC is done at the user's own discretion, and this project assumes no responsibility for its use. For instructions on enabling HQC, see the [Advanced Setup Configuration Guide](https://github.com/crt26/pqc-evaluation-tools/wiki/Advanced-Setup-Configuration-Guide), and refer to the [Project Dependencies](https://github.com/crt26/pqc-evaluation-tools/wiki/Project-Dependencies) for more information on this issue.
+
+## Computational Performance Testing
 This tool benchmarks CPU and memory usage for various PQC algorithms supported by the Liboqs library. It produces detailed performance metrics for each tested algorithm.
 
-For detailed usage instructions, please refer to following wiki page:
+For detailed usage instructions, please refer to:
 
 [PQC Computational Performance Testing](https://github.com/crt26/pqc-evaluation-tools/wiki/PQC-Computational-Performance-Testing)
 
-**Note:** HQC KEM algorithms are disabled by default in the latest Liboqs version due to a known vulnerability. The main setup script provides an option to enable HQC for benchmarking if required. Please refer to the [Advanced Setup Configuration Guide](https://github.com/crt26/pqc-evaluation-tools/wiki/Advanced-Setup-Configuration-Guide) page for further details.
+> **Notice:** Memory profiling for Falcon algorithm variants is currently non-functional on **ARM** systems due to issues with the scheme and the Valgrind Massif tool. Please see the [bug report](https://github.com/open-quantum-safe/liboqs/issues/1761) for details. Testing and parsing remain fully functional for all other algorithms.
 
-## OQS-Provider TLS Performance Testing
-This tool is focused on benchmarking the performance of PQC and Hybrid-PQC algorithms when integrated within OpenSSL (3.4.1) via the OQS-Provider library.
+## TLS Performance Testing
+This tool benchmarks the performance of PQC, Hybrid-PQC, and classical algorithms when used in the TLS 1.3 protocol. It utilises the PQC implementations natively available in OpenSSL 3.5.0 and those added via the OQS-Provider.
 
 It conducts two types of testing:
 
@@ -29,21 +31,13 @@ It conducts two types of testing:
 
 Testing can be performed on a single machine or across two machines connected via a physical/virtual network. While the multi-machine setup involves additional configuration, it is fully supported by the automation tools.
 
-For detailed usage instructions, please refer to following wiki page:
+For detailed usage instructions, please refer to:
 
 [PQC TLS Performance Testing](https://github.com/crt26/pqc-evaluation-tools/wiki/PQC-TLS-Performance-Testing)
 
-**Note:** The following signature algorithms are excluded from the automated TLS benchmarking due to known incompatibilities with [RFC 8446](https://datatracker.ietf.org/doc/html/rfc8446):
-- UOV-based schemes (e.g., OV_Is, OV_III, and their hybrid variants)
-- CROSSrsdp256small
-
-These algorithms remain available for computational benchmarking using the Liboqs tools.
-
 ## Testing Output Files
-After the testing has been completed, unparsed results will be stored in the `test-data/up-results` directory:
+After the testing has been completed, unparsed results and automatically parsed results will be stored in the generated `test_data/` directory:
 
-- **Liboqs results**: `test-data/up-results/liboqs/machine-x/`
+**Unparsed Results:** `test_data/up_results/`
 
-- **OQS-Provider results**: `test-data/up-results/oqs-provider/machine-x/`
-
-Where `machine-x` refers to the machine ID assigned at the beginning of the test. This ID is used to organise output when running tests across multiple machines.
+**Parsed Results:** `test_data/results/`

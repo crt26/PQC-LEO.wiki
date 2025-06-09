@@ -1,7 +1,7 @@
 ## Guide Overview
 This guide provides an overview of the performance metrics collected by the project's automated benchmarking tools for Post-Quantum Cryptography (PQC) algorithms using the Open Quantum Safe project. It outlines the types of performance data gathered, how results are structured and parsed, and links to detailed documentation for each benchmarking category.
 
-The benchmarking framework evaluates both computational performance of cryptographic operations (using Liboqs) and protocol-level performance within TLS 1.3 (using the OQS-Provider integration with OpenSSL).
+The benchmarking framework evaluates both the computational performance of cryptographic operations (using Liboqs) and protocol-level performance within TLS 1.3 (using the OQS-Provider integration with OpenSSL).
 
 ## Topics Covered
 This section of the wiki is split into three focused pages, separating core cryptographic concepts from the implementation-specific performance metrics collected through automated testing.

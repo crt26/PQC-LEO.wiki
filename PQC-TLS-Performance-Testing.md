@@ -1,19 +1,19 @@
 ## Benchmarking Tool Overview
-This page provides an overview of the tool used to benchmark PQC-enabled TLS 1.3 handshakes and cryptographic operation performance in OpenSSL 3.4.1 using the OQS-Provider library.
+This page provides an overview of the tool used for benchmarking of PQC-enabled TLS 1.3 handshakes and cryptographic operations within OpenSSL 3.5.0. It supports testing of both OpenSSL-native PQC algorithms and those integrated into OpenSSL via the OQS-Provider library. The benchmarking process evaluates TLS handshakes using Post-Quantum Cryptography (PQC) and Hybrid-PQC ciphersuites, as well as traditional cryptographic algorithms for a baseline comparison.
 
-It tests TLS handshakes with various combinations of Post-Quantum Cryptography (PQC) and Hybrid-PQC cipher suites and measures the performance of these algorithms when integrated into OpenSSL. In addition to PQC-focused benchmarks, the tool also evaluates classic cryptographic algorithms, which can serve as a baseline for comparing PQC-based results. Testing can be conducted on a single machine (localhost) or across two networked machines, using a physical or virtual connection.
+Tests can be conducted either on a single machine (localhost) or across two networked machines, using a physical or virtual connection. The tool records detailed performance and timing metrics for each algorithm pairing evaluated during testing.
 
-The relevant PQC TLS Performance testing scripts can be found in the `scripts/test-scripts` directory from the project's root.
+The relevant PQC TLS Performance testing scripts can be found in the `scripts/test_scripts` directory from the project's root.
 
-**Note:** The following signature algorithms are excluded from the automated TLS benchmarking due to known incompatibilities with [RFC 8446](https://datatracker.ietf.org/doc/html/rfc8446):
+## Supported PQC Algorithms
+This tool supports all PQC and Hybrid-PQC algorithms available through OpenSSL 3.5.0 and the OQS-Provider. However, due to known incompatibilities and dependency limitations, a small number of algorithms are excluded from testing.
 
-- UOV-based schemes (e.g., OV_Is, OV_III, and their hybrid variants)
-- CROSSrsdp256small
+Additional information on the excluded algorithms can be found in the OpenSSL and OQS-Provider subsections in the following project documentation:
 
-These algorithms remain available for computational benchmarking using the Liboqs tools.
+[Algorithm Support Overview](https://github.com/crt26/pqc-evaluation-tools/wiki/Algorithm-Support-Overview)
 
 ## Usage Guides
-To conduct the PQC TLS performance testing using the OpenSSL(3.4.1) and OQS-Provider libraries, please refer to the following wiki pages:
+To conduct the PQC TLS performance testing using the PQC implementations available in the OpenSSL(3.5.0) and OQS-Provider libraries, please refer to the following wiki pages:
 
 - [Preparing the TLS Testing Environment](https://github.com/crt26/pqc-evaluation-tools/wiki/Preparing-the-TLS-Testing-Environment)
 - [Conducting TLS Performance Testing](https://github.com/crt26/pqc-evaluation-tools/wiki/Conducting-TLS-Performance-Testing)

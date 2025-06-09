@@ -2,10 +2,10 @@
 Once the testing environment has been properly configured, it is now possible to begin the automated PQC TLS performance testing. This guide provides information on how to execute the testing tool, configure the necessary parameters, and interpret the results. It includes instructions for both single-machine and two-machine testing setups, as well as details on the output format and where to find parsed performance data.
 
 ### Testing Tool Execution
-To start the automated testing tool, open a terminal in the `scripts/testing-scripts` directory and run the following command:
+To start the automated testing tool, open a terminal in the `scripts/testing_scripts` directory and run the following command:
 
 ```
-./full-oqs-provider-test.sh
+./pqc_tls_performance_test.sh
 ```
 
 Upon executing the script, the testing tool will prompt you to enter the parameters for the test. Different setup techniques and options will be required depending on the testing scenario (single-machine/two-machine).
@@ -16,11 +16,10 @@ Upon executing the script, the testing tool will prompt you to enter the paramet
 The testing tool will prompt you to enter the parameters for the test. These parameters include:
 
 - Machine type (server or client)
-- Machine Comparison Option
-- Machine Results ID (if comparison option selected)
-- Number of test runs to be performed
-- Duration of each TLS handshake tests (if machine is client) **†**
-- Duration of TLS speed tests (if machine is client) **††**
+- Whether the results should have a custom Machine-ID assigned to them (if the machine is a client)
+- Duration of each TLS handshake tests (if the machine is a client) **†**
+- Duration of TLS speed tests (if the machine is a client) **††**
+- Number of test runs to be performed (must match on both machines)
 - IP address of the other machine (use 127.0.0.1 for single-machine testing)
 
 **†** Defines the duration (in seconds) the OpenSSL `s_time` tool will use for each handshake test window. The client will attempt as many TLS handshakes as possible for each algorithm combination during this period.
@@ -32,7 +31,7 @@ If running the full test locally (single-machine), perform the following steps a
 
 **Server Setup:**
 
-1. Run the `full-oqs-provider-test.sh` script
+1. Run the `pqc_tls_performance_test.sh` script
 
 2. Select server when prompted
   
@@ -43,7 +42,8 @@ If running the full test locally (single-machine), perform the following steps a
 5. Once the server setup is complete, leave the terminal open and proceed to the client setup
 
 **Client Setup:**
-1. In a separate terminal session, run the `full-oqs-provider-test.sh` script again.
+
+1. In a separate terminal session, run the `pqc_tls_performance_test.sh` script again.
 
 2. Select client when prompted
 
@@ -51,24 +51,24 @@ If running the full test locally (single-machine), perform the following steps a
   
 4. Use 127.0.0.1 as the IP address for the other machine
 
-5. The test will begin, and results will be stored automatically
+5. The test will begin, and results will be stored and processed automatically
 
 ### Separate Server and Client Machine Testing
-When two machines are used for testing that are connected over a physical/virtual network, one machine will be configured as the server and the other as the client. Before starting, please ensure that both machines have the same server certificates and private keys stored in the `test-data/keys` directory.
+When two machines are used for testing that are connected over a physical/virtual network, one machine will be configured as the server and the other as the client. Before starting, please ensure that both machines have the same server certificates and private keys stored in the `test_data/keys` directory.
 
 **Server Machine Setup:**
 
-1. On the server machine, run the `full-oqs-provider-test.sh` script
+1. On the server machine, run the `pqc_tls_performance_test.sh` script
 
 2. Select the server and enter the test parameters when prompted
 
 3. Use the IP address of the client machine when prompted
 
-4. Now begin the setup of the client machine before the testing can begin
+4. Now, begin the setup of the client machine before the testing can begin
 
 **Client Setup:**
 
-1. On the client machine, run the `full-oqs-provider-test.sh` script
+1. On the client machine, run the `pqc_tls_performance_test.sh` script
 
 2. Select the client and enter the test parameters
 
@@ -77,10 +77,27 @@ When two machines are used for testing that are connected over a physical/virtua
 4. Begin testing and allow the script to complete
 
 ## Outputted Performance Results
-After the testing has completed, all the unparsed results will be stored in the `test-data/up-results/ops-provider/machine-x` directory. This directory contains the TLS handshake performance and cryptographic speed test results for PQC, Hybrid-PQC, and classic ciphersuites. Results are organised by the `machine-ID` assigned during the testing setup.
+After testing completes, raw performance results are saved to the following directory:
 
-These raw output files are not yet ready for interpretation or graph generation. To parse the data into a format that can be used for further analysis, please refer to the **Parsing Results** section in the main `README` file.
+`test_data/up_results/tls_performance/machine_x`
 
-For a detailed description of the OQS-Provider TLS performance metrics that this project can gather, what they mean, and how this project scripts structure the un-parsed and parsed data, please refer to the [Performance Metrics Guide](../performance-metrics-guide.md).
+Where `machine_x` refers to the assigned Machine-ID. If no ID was specified, the default ID of 1 is used.
+
+By default, the TLS performance testing script automatically triggers the parsing process. It passes the Machine-ID and number of test runs to the parsing tool, which processes the raw output into structured CSV files.
+
+These parsed results are saved in:
+
+`test_data/results/tls_performance/machine_x`
 
 > **Note:** When using multiple machines for testing, the results will only be stored on the client machine, not the server machine.
+
+To skip automatic parsing and only output the raw test results, pass the `--disable-result-parsing` flag when launching the test script:
+
+```
+./pqc_tls_performance_test.sh --disable-result-parsing
+```
+
+For complete details on parsing functionality and a breakdown of the collected PQC TLS performance metrics, refer to the following documentation:
+
+- [Parsing Performance Results Usage Guide](https://github.com/crt26/pqc-evaluation-tools/wiki/Parsing-Performance-Results)
+- [Performance Metrics Guide](https://github.com/crt26/pqc-evaluation-tools/wiki/Performance-Metrics-Guide)

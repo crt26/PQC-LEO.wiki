@@ -1,14 +1,14 @@
-## OQS-Provider PQC TLS Performance Metrics
-The OQS-Provider TLS performance testing captures benchmarking data for PQC and Hybrid-PQC algorithms integrated into the OpenSSL 3.4.1 library. It evaluates both their performance within the TLS 1.3 handshake protocol and their cryptographic operation speed when executed directly through OpenSSL. This testing provides valuable insight into how PQC schemes perform in real-world security protocol scenarios. Additionally, TLS handshake metrics are gathered using classical digital signature algorithms and cipher suites to establish a performance baseline for comparison with PQC and Hybrid-PQC results.
+## Collected Performance Metrics
+The TLS performance testing suite benchmarks PQC, Hybrid-PQC, and classical algorithm configurations available through both OpenSSL's native support and the OQS-Provider. As of OpenSSL 3.5.0, PQC algorithms are supported through both sources, and the suite is designed to evaluate performance consistently across the full range of available implementations. It measures performance within the TLS 1.3 handshake protocol and the execution speed of cryptographic operations directly through OpenSSL. This provides insight into how PQC schemes perform in real-world security protocol scenarios. Classical digital signature algorithms and ciphersuites are also tested to establish a performance baseline for comparison with PQC and Hybrid-PQC configurations.
 
 As part of the automated TLS testing, two categories of evaluations are conducted:
 
 - **TLS Handshake Testing** - This simulates full TLS 1.3 handshakes using OpenSSL’s `s_server` and `s_time` tools, evaluating both standard and session-resumed connections.
 
-- **TLS Speed Testing** - This uses the OpenSSL `s_speed` tool to benchmark the algorithm’s low-level operations, such as key generation, encapsulation, signing, and verification.
+- **TLS Speed Testing** - This uses the OpenSSL `s_speed` tool to benchmark the algorithm's low-level operations, such as key generation, encapsulation, signing, and verification.
 
 ## TLS Handshake Testing
-The TLS handshake performance tests measure how efficiently different PQC, Hybrid-PQC, and classical algorithm combinations perform during the TLS 1.3 handshake process. These tests are executed using OpenSSL's built-in benchmarking tools (`s_server` and `s_time`) with the OQS-Provider integration.
+The TLS handshake performance tests measure how efficiently different PQC, Hybrid-PQC, and classical algorithm combinations perform during the TLS 1.3 handshake process. These tests are executed using OpenSSL's built-in benchmarking tools (`s_server` and `s_time`).
 
 Each test performs the TLS handshake for a given digital signature and KEM algorithm combination (digital signature) as many times as possible for a set time window, both with and without session ID reuse, to evaluate the impact of session resumption on performance.
 
@@ -24,11 +24,11 @@ The table below describes the performance metrics gathered during this testing:
 | Connections in Real Time (Session Reuse)    | Handshakes per real-world time with session reuse. Reflects practical performance with resumed sessions.          |
 
 ## TLS Speed Testing
-TLS speed testing benchmarks the raw cryptographic performance of PQC and Hybrid-PQC algorithms when integrated into the OpenSSL library via the OQS-Provider. This is done using the OpenSSL `s_speed` tool, which measures the execution time and throughput of cryptographic operations for each algorithm.
+TLS speed testing benchmarks the raw cryptographic performance of PQC, Hybrid-PQC, and classical algorithms when integrated into OpenSSL for both natively supported algorithms and those provided by the OQS-Provider library. This is done using the OpenSSL `s_speed` tool, which measures the execution time and throughput of cryptographic operations for each algorithm.
 
-The primary objective of this test is to gather the base system performance of the schemes when integrated into the OpenSSL library. The results provide insight into the algorithm’s standalone efficiency when running within OpenSSL, which can produce additional overhead compared to the performance tests provided by Liboqs.
+The primary objective of this test is to gather the base system performance of the schemes when integrated into the OpenSSL library. The results provide insight into the algorithm's standalone efficiency when running within OpenSSL, which can produce additional overhead compared to the performance tests provided by the computational performance testing suite.
 
-### Digital Signature Algorithm Metrics
+#### Digital Signature Algorithm Metrics
 The following table describes the metrics collected for digital signature algorithms during TLS speed testing:
 
 | **Metric** | **Description**                                           |
@@ -40,7 +40,7 @@ The following table describes the metrics collected for digital signature algori
 | signs/s    | Number of signing operations completed per second.        |
 | verifies/s | Number of verification operations completed per second.   |
 
-### KEM Algorithm Metrics
+#### KEM Algorithm Metrics
 The following table describes the metrics collected for Key Encapsulation Mechanism (KEM) algorithms during TLS speed testing:
 
 | **Metric** | **Description**                                                |
@@ -52,14 +52,16 @@ The following table describes the metrics collected for Key Encapsulation Mechan
 | encaps/s   | Number of encapsulation operations completed per second.       |
 | decaps/s   | Number of decapsulation operations completed per second.       |
 
-## OQS-Provider Result Data Storage Structure
-When running the OQS-Provider TLS benchmarking script (`full-oqs-provider-test.sh`), all performance data is initially stored as unparsed output on the client machine. This raw data is then processed using the Python parsing script to generate structured CSV files for analysis, including averaged metrics across multiple test runs.
+## TLS Performance Result Data Storage Structure
+When running the TLS benchmarking script (`full_tls_test.sh`), all performance data is initially stored as unparsed output. This includes both handshake and speed test results. After testing, the parsing script processes this raw data into structured CSV files, including calculated averages across test runs.
 
-| **Data Type**   | **State**     | **Description**                                                                                              | **Location**                                                                                       |
-|-----------------|---------------|--------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------|
-| TLS Handshake   | Un-parsed     | Raw `.txt` outputs from OpenSSL `s_time` tests for PQC, Hybrid-PQC, and Classic algorithm combinations.      | `test-data/up-results/oqs-provider/machine-X/handshake-results/{pqc/hybrid/classic}`               |
-| TLS Handshake   | Parsed        | Per-run CSVs with extracted handshake metrics (PQC, Hybrid, Classic), separated by each digital signature.   | `test-data/results/oqs-provider/machine-X/handshake-results/{pqc/hybrid/classic}/{signature-name}` |
-| TLS Handshake   | Parsed (Base) | Full combined metrics for all digital signature and KEM combinations in a single CSV for each run.           | `test-data/results/oqs-provider/machine-X/handshake-results/{pqc/hybrid}/base-results`             |
-| TLS Speed       | Un-parsed     | Raw `.txt` outputs from `openssl speed` tests for PQC and Hybrid-PQC algorithms (digital signature and KEM). | `test-data/up-results/oqs-provider/machine-X/speed-results/{pqc/hybrid}`                           |
-| TLS Speed       | Parsed        | Cleaned CSVs with cryptographic operation timings and throughput per algorithm.                              | `test-data/results/oqs-provider/machine-X/speed-results/`                                          |
-| Parsed Averages | Parsed        | Averaged handshake/speed metrics across test runs.                                                           | Same as parsed result directories (`results/oqs-provider/machine-X/`)                              |
+| **Data Type**   | **State**     | **Description**                                                                             | **Location** *(relative to `test_data/`)*                                              |
+|-----------------|---------------|---------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------|
+| TLS Handshake   | Un-parsed     | Raw `.txt` outputs from OpenSSL s_time tests for PQC, Hybrid-PQC, and Classic combinations. | `up_results/tls_performance/machine_x/handshake_results/{pqc/hybrid/classic}`          |
+| TLS Handshake   | Parsed        | Per-run CSVs with extracted handshake metrics, by signature algorithm.                      | `results/tls_performance/machine_x/handshake_results/{pqc/hybrid/classic}/{signature}` |
+| TLS Handshake   | Parsed (Base) | Combined CSVs aggregating all signature/KEM combinations for each run.                      | `results/tls_performance/machine_x/handshake_results/{pqc/hybrid}/base_results`        |
+| TLS Speed       | Un-parsed     | Raw `.txt` outputs from OpenSSL speed tests for PQC and Hybrid-PQC algorithms.              | `up_results/tls_performance/machine_x/speed_results/{pqc/hybrid}`                      |
+| TLS Speed       | Parsed        | Cleaned CSVs with cryptographic operation timings and throughput.                           | `results/tls_performance/machine_x/speed_results/`                                     |
+| Parsed Averages | Parsed        | Averaged handshake and speed results across test runs.                                      | Stored alongside parsed result files in `results/tls_performance/machine_x/`           |
+
+Where `machine_x` is the Machine-ID number assigned to the results when executing the testing scripts. If no custom Machine-ID is assigned, the default ID of 1 will be set for the results.
