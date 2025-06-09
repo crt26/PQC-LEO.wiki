@@ -1,4 +1,3 @@
-## Conducting PQC TLS Performance Testing
 Once the testing environment has been properly configured, it is now possible to begin the automated PQC TLS performance testing. This guide provides information on how to execute the testing tool, configure the necessary parameters, and interpret the results. It includes instructions for both single-machine and two-machine testing setups, as well as details on the output format and where to find parsed performance data.
 
 ### Testing Tool Execution

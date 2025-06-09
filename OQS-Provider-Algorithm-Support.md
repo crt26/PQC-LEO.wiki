@@ -28,8 +28,8 @@ With the introduction of native PQC support in OpenSSL 3.5.0, the OQS-Provider a
 For further details on algorithm support, compatibility, HQC implementation issues, or enabling algorithms disabled by default, see:
 
 - [OQS-Provider Notice](https://github.com/open-quantum-safe/oqs-provider?tab=readme-ov-file#35-and-greater)
-- [Advanced Setup Configuration Guide](./advanced_setup_configuration.md)
-- [Disclaimer Document](../DISCLAIMER.md)
+- [Advanced Setup Configuration Guide](https://github.com/crt26/pqc-evaluation-tools/wiki/Advanced-Setup-Configuration-Guide)
+- [Project Disclaimer](https://github.com/crt26/pqc-evaluation-tools/wiki/Project-Disclaimer)
 
 ## Supported KEM Algorithms
 

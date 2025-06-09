@@ -1,9 +1,11 @@
 # Project Dependencies <!-- omit from toc -->
 
 ## Dependency Overview
-This page provides a comprehensive overview of the dependencies required to build and run the PQC-Evaluation-Tools suite. It is intended primarily for developers and contributors who need to understand the project's build and runtime requirements. However, it may also be helpful for users who wish to modify the cryptographic dependency versions used within the project.
+This page provides a comprehensive overview of the dependencies required to build and run the PQC-Evaluation-Tools suite. Installation and management of these dependencies are fully automated and handled during execution of the main setup script.
 
-It outlines:
+While this information is primarily intended for developers and contributors who need insight into the project's build and runtime environment, it may also be helpful for users who wish to override the default cryptographic library versions.
+
+This document outlines:
 - The required system hardware and operating systems
 - The specific cryptographic libraries used for benchmarking
 - The system-level packages required for compiling and testing
@@ -33,8 +35,8 @@ This document lists the **specific commits** used as the last tested versions of
 
 For setup instructions and details on using the latest cryptographic dependency versions,  please see:
 
-- [Installation Instructions](../../README.md#installation-instructions) section in the main README.
-- [Advance Setup Configuration](../advanced_setup_configuration.md)
+- [Installation Instructions](https://github.com/crt26/pqc-evaluation-tools/wiki/Installation-Instructions)
+- [Advanced Setup Configuration Guide](https://github.com/crt26/pqc-evaluation-tools/wiki/Advanced-Setup-Configuration-Guide)
 
 ## System Package Dependencies
 The following system-level packages are required for building and running the PQC-Evaluation-Tools suite. These are automatically checked and installed during the setup process using the apt package manager.

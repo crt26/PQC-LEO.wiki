@@ -1,4 +1,3 @@
-## Preparing the Testing Environment
 Before running any tests, ensure your environment is correctly configured for either single-machine or two-machine testing. This includes opening required TCP ports in your firewall and generating the necessary TLS certificates and private keys.
 
 ### Control Ports and Firewall Setup for Testing

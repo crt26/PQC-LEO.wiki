@@ -11,8 +11,8 @@ These exceptions are reflected in the tables below. If users wish to enable HQC 
 
 For further context and guidance:
 
-- See the [Advanced Setup Configuration Guide](./advanced_setup_configuration.md) for instructions on enabling HQC.
-- Refer to the [Disclaimer Document](../DISCLAIMER.md) for security warnings and usage guidance.
+- See the [Advanced Setup Configuration Guide](https://github.com/crt26/pqc-evaluation-tools/wiki/Advanced-Setup-Configuration-Guide) for instructions on enabling HQC.
+- Refer to the [Project Disclaimer](https://github.com/crt26/pqc-evaluation-tools/wiki/Project-Disclaimer) for security warnings and usage guidance.
 
 ## Supported KEM Algorithms
 

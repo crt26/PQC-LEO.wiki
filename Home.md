@@ -54,6 +54,6 @@ If you need further assistance, feel free to post a question or topic in the [Di
 - [Project Dependencies](https://github.com/crt26/pqc-evaluation-tools/wiki/Project-Dependencies)
 - [Project Scripts](https://github.com/crt26/pqc-evaluation-tools/wiki/Project-Scripts)
   - [Project Utility Scripts](https://github.com/crt26/pqc-evaluation-tools/wiki/Project-Utility-Scripts)
-  - [Liboqs Performance Scripts](https://github.com/crt26/pqc-evaluation-tools/wiki/Automated-Performance-Testing-Scripts)
-  - [OQS-Provider Performance Scripts](https://github.com/crt26/pqc-evaluation-tools/wiki/Automated-TLS-Performance-Scripts)
+  - [Computational Performance Scripts](https://github.com/crt26/pqc-evaluation-tools/wiki/Automated-Performance-Testing-Scripts)
+  - [TLS Performance Scripts](https://github.com/crt26/pqc-evaluation-tools/wiki/Automated-TLS-Performance-Scripts)
   - [Performance Data Parsing Scripts](https://github.com/crt26/pqc-evaluation-tools/wiki/Performance-Data-Parsing-Scripts)
