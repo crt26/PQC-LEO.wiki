@@ -10,7 +10,7 @@ Future versions of the project aim to support additional PQC libraries, further 
 
 * Compiling and configuring the OpenSSL, OQS, and ARM PMU dependency libraries.
 
-* Collecting PQC computational performance data, including CPU and memory usage metrics, using the Liboqs library.
+* Collecting PQC computational performance data, including CPU and peak memory usage metrics, using the Liboqs library.
 
 * Gathering networking performance data for PQC schemes integrated into the TLS 1.3 protocol using the PQC support available natively in OpenSSL 3.5.0 and via the OQS-Provider.
 
@@ -21,4 +21,4 @@ Future versions of the project aim to support additional PQC libraries, further 
 ## Project Development
 For details on the project's development and upcoming features, see the project's GitHub Projects page:
 
-[PQC-Evaluation-Tools Project Page](https://github.com/users/crt26/projects/2)
+[PQC-LEO Project Page](https://github.com/users/crt26/projects/2)

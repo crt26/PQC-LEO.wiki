@@ -14,7 +14,7 @@ This is the main controller script for executing the full TLS performance benchm
 
 It is important to note that when conducting testing, the `pqc_tls_performance_test.sh` script will prompt the user for parameters regarding the handling of storing and managing test results if the machine or current shell has been designated as the client (depending on whether single machine or separate machine testing is being performed).
 
-The script accepts the passing of various command-line arguments when called, which allows the user to configure components of the automated testing functionality. Please refer to the [Advanced TLS Testing Customisation](https://github.com/crt26/pqc-evaluation-tools/wiki/Advanced-TLS-Testing-Customisation) page for further information on their usage.
+The script accepts the passing of various command-line arguments when called, which allows the user to configure components of the automated testing functionality. Please refer to the [Advanced TLS Testing Customisation](https://github.com/crt26/PQC-LEO/wiki/Advanced-TLS-Testing-Customisation) page for further information on their usage.
 
 **Accepted Script Arguments:**
 

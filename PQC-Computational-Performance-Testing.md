@@ -6,7 +6,7 @@ This tool supports all PQC algorithms available through the Liboqs library. Howe
 
 For a full list of algorithms currently supported in this project’s performance testing suite, see:
 
-[Algorithm Support Overview](https://github.com/crt26/pqc-evaluation-tools/wiki/Algorithm-Support-Overview)
+[Algorithm Support Overview](https://github.com/crt26/PQC-LEO/wiki/Algorithm-Support-Overview)
 
 ## Conducting PQC Computational Performance Testing
 ### Starting the Automated Tests
@@ -65,5 +65,5 @@ To skip automatic parsing and only output the raw test results, pass the `--disa
 
 For complete details on parsing functionality and a breakdown of the collected computational performance metrics, refer to the following documentation:
 
-- [Parsing Performance Results Usage Guide](https://github.com/crt26/pqc-evaluation-tools/wiki/Parsing-Performance-Results)
-- [Performance Metrics Guide](https://github.com/crt26/pqc-evaluation-tools/wiki/Performance-Metrics-Guide)
+- [Parsing Performance Results Usage Guide](https://github.com/crt26/PQC-LEO/wiki/Parsing-Performance-Results)
+- [Performance Metrics Guide](https://github.com/crt26/PQC-LEO/wiki/Performance-Metrics-Guide)

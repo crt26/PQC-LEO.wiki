@@ -16,7 +16,7 @@ By default, the setup process uses specific pinned commits of the OQS libraries 
 
 This option may provide access to the most recent algorithm updates and bug fixes, but it may also introduce breaking changes due to upstream modifications. The setup script will display a warning and require explicit confirmation before proceeding with the latest versions.
 
-For more information on the specific versions used by default, see the [Project Dependencies](https://github.com/crt26/pqc-evaluation-tools/wiki/Project-Dependencies) page.
+For more information on the specific versions used by default, see the [Project Dependencies](https://github.com/crt26/PQC-LEO/wiki/Project-Dependencies) page.
 
 ## Adjusting OpenSSL Speed Tool Hardcoded Limits
 When using either the `full` or `TLS-only` install modes, an optional prompt will appear that allows enabling all digital signature algorithms that are disabled by default in the OQS-Provider library.
@@ -29,7 +29,7 @@ By default, the main setup script will attempt to detect and patch these values 
 
 Replace [integer] with the desired value. The setup script will then patch the `speed.c` source file to set both `MAX_KEM_NUM` and `MAX_SIG_NUM` to this value before compiling OpenSSL.
 
-For further details on this issue and the plans to address the problem in the future, please refer to this [git issue](https://github.com/crt26/pqc-evaluation-tools/issues/25) on the repositories page.
+For further details on this issue and the plans to address the problem in the future, please refer to this [git issue](https://github.com/crt26/PQC-LEO/issues/25) on the repositories page.
 
 ## Enabling HQC KEM Algorithms in Liboqs and OQS-Provider
 Recent versions of both Liboqs and OQS-Provider disable HQC KEM algorithms by default, due to their current implementations not conforming to the latest specification, which includes important security fixes. This project provides optional setup flags to re-enable HQC **strictly for benchmarking purposes**, with full user awareness and consent. When enabling HQC, the setup script will display a security warning and require confirmation before continuing. If declined, HQC remains disabled.
@@ -59,6 +59,6 @@ If HQC is enabled (depending on which enable type is selected):
 For additional context, please see:
 - [Liboqs Pull Request #2122](https://github.com/open-quantum-safe/liboqs/pull/2122)
 - [Liboqs Issue #2118](https://github.com/open-quantum-safe/liboqs/issues/2118)
-- [PQC-Evaluation-Tools Issue #46](https://github.com/crt26/pqc-evaluation-tools/issues/46)
-- [PQC-Evaluation-Tools Issue #60](https://github.com/crt26/pqc-evaluation-tools/issues/60)
-- [Disclaimer Page](https://github.com/crt26/pqc-evaluation-tools/wiki/Project-Disclaimer)
+- [PQC-LEO Issue #46](https://github.com/crt26/PQC-LEO/issues/46)
+- [PQC-LEO Issue #60](https://github.com/crt26/PQC-LEO/issues/60)
+- [Disclaimer Page](https://github.com/crt26/PQC-LEO/wiki/Project-Disclaimer)

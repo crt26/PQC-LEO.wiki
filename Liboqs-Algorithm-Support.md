@@ -1,5 +1,5 @@
 ## Algorithm Support Summary
-The PQC-Evaluation-Tools project supports all key encapsulation mechanisms (KEMs) and digital signature algorithms provided by Liboqs, with three notable exceptions:
+The PQC-LEO project supports all key encapsulation mechanisms (KEMs) and digital signature algorithms provided by Liboqs, with three notable exceptions:
 
 - **HQC** -  its variants are disabled by default in both Liboqs and the OQS-Provider due to their current implementations not conforming to the latest specification, which includes important security fixes. As a result, HQC algorithms are excluded from all performance benchmarking unless explicitly enabled by the user using dedicated flags during the setup process.
 
@@ -11,8 +11,8 @@ These exceptions are reflected in the tables below. If users wish to enable HQC 
 
 For further context and guidance:
 
-- See the [Advanced Setup Configuration Guide](https://github.com/crt26/pqc-evaluation-tools/wiki/Advanced-Setup-Configuration-Guide) for instructions on enabling HQC.
-- Refer to the [Project Disclaimer](https://github.com/crt26/pqc-evaluation-tools/wiki/Project-Disclaimer) for security warnings and usage guidance.
+- See the [Advanced Setup Configuration Guide](https://github.com/crt26/PQC-LEO/wiki/Advanced-Setup-Configuration-Guide) for instructions on enabling HQC.
+- Refer to the [Project Disclaimer](https://github.com/crt26/PQC-LEO/wiki/Project-Disclaimer) for security warnings and usage guidance.
 
 ## Supported KEM Algorithms
 

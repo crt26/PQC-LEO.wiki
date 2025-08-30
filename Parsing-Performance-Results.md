@@ -1,10 +1,10 @@
 ## Performance Data Parsing Overview
-This page provides a comprehensive guide to the usage of the result parsing functionality included in the PQC-Evaluation-Tools project. It explains how the parsing system processes raw benchmarking output data into structured results, and how users can interact with the parsing system in both automated and manual modes.
+This page provides a comprehensive guide to the usage of the result parsing functionality included in the PQC-LEO framework. It explains how the parsing system processes raw benchmarking output data into structured results, and how users can interact with the parsing system in both automated and manual modes.
 
 It also outlines the expected directory structure for test results, limitations of the current implementation, and how to manually invoke the parsing process using the provided Python scripts.
 
 ## Parsing Methods
-The parsing system in PQC-Evaluation-Tools transforms raw test output into structured CSV files that are ready for analysis. Parsing can happen automatically at the end of each test run or be invoked manually later using the provided controller script. Parsed results are categorised by test type (computational performance or TLS performance) and Machine-ID, and are saved into separate result folders under the main `test_data` directory.
+The parsing system in PQC-LEO transforms raw test output into structured CSV files that are ready for analysis. Parsing can happen automatically at the end of each test run or be invoked manually later using the provided controller script. Parsed results are categorised by test type (computational performance or TLS performance) and Machine-ID, and are saved into separate result folders under the main `test_data` directory.
 
 The automated testing scripts provided by this project will automatically call the Python parsing scripts once testing is completed and supply the testing parameters used. However, the user may decide to disable this feature and call the parsing scripts manually.
 
@@ -81,7 +81,7 @@ The output is organised by test type and Machine-ID in the following directories
 
 Where `machine_x` is the Machine-ID number assigned to the results when executing the testing scripts. If no custom Machine-ID is assigned, the default ID of 1 will be used.
 
-Please refer to the [Performance Metrics Guide](https://github.com/crt26/pqc-evaluation-tools/wiki/Performance-Metrics-Guide) for a detailed description of the performance metrics that this project can gather, what they mean, and how these scripts structure the unparsed and parsed data.
+Please refer to the [Performance Metrics Guide](https://github.com/crt26/PQC-LEO/wiki/Performance-Metrics-Guide) for a detailed description of the performance metrics that this project can gather, what they mean, and how these scripts structure the unparsed and parsed data.
 
 ## Current Parsing Limitations
 The current implementation of the parsing system includes several known limitations:

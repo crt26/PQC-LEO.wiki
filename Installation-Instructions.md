@@ -9,13 +9,13 @@ The following instructions describe the standard setup process, which is the def
 Clone the current stable version:
 
 ```
-git clone https://github.com/crt26/pqc-evaluation-tools.git
+git clone https://github.com/crt26/PQC-LEO.git
 ```
 
 Move into the cloned repository directory and execute the setup script:
 
 ```
-cd pqc-evaluation-tools
+cd PQC-LEO
 ./setup.sh
 ```
 
@@ -44,10 +44,10 @@ If the TLS testing libraries are installed (Options 2 or 3), you will be prompte
 
 Once all the relevant options have been selected, the setup script will download, configure and build each library. It will also tailor the builds for your system architecture by applying appropriate build flags.
 
-> † Enabling all signature algorithms may cause the OpenSSL speed tool to fail due to internal limits in its source code. The setup script attempts to patch this automatically, but you can configure this process manually. Please refer to the [Advanced Setup Configuration Guide](https://github.com/crt26/pqc-evaluation-tools/wiki/Advanced-Setup-Configuration-Guide) for further details.
+> † Enabling all signature algorithms may cause the OpenSSL speed tool to fail due to internal limits in its source code. The setup script attempts to patch this automatically, but you can configure this process manually. Please refer to the [Advanced Setup Configuration Guide](https://github.com/crt26/PQC-LEO/wiki/Advanced-Setup-Configuration-Guide) for further details.
 
 ## Ensuring Root Dir Path Marker is Present
-A hidden file named `.pqc_eval_dir_marker.tmp` is created in the project's root directory during setup. Automation scripts use this marker to reliably identify the root path, which is essential for their correct operation.
+A hidden file named `.pqc_leo_dir_marker.tmp` is created in the project's root directory during setup. Automation scripts use this marker to reliably identify the root path, which is essential for their correct operation.
 
 When running the setup script, it is vital that this is done from the root of the repository so that this file is placed correctly. 
 
@@ -62,7 +62,7 @@ ls -la
 To manually recreate the file, run the following command from the project's root directory:
 
 ```
-touch .pqc_eval_dir_marker.tmp
+touch .pqc_leo_dir_marker.tmp
 ```
 
 ## Optional Setup Flags
@@ -71,4 +71,4 @@ For advanced setup options, including:
 - Custom OpenSSL `speed.c` limits
 - Enabling HQC algorithms in the OQS Libraries
  
-Please refer to the [Advanced Setup Configuration Guide](https://github.com/crt26/pqc-evaluation-tools/wiki/Advanced-Setup-Configuration-Guide) page.
+Please refer to the [Advanced Setup Configuration Guide](https://github.com/crt26/PQC-LEO/wiki/Advanced-Setup-Configuration-Guide) page.

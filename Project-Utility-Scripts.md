@@ -43,7 +43,7 @@ The script is run interactively but supports the following optional arguments fo
 | `--enable-all-hqc-algs`        | Enable HQC KEM algorithms in both Liboqs and OQS-Provider. Overrides the other two HQC flags if present.        |
 | `--help`                       | Display the help message for all supported options.                                                             |
 
-For further information on the main setup script's usage, please refer to the main [Installation Instructions](https://github.com/crt26/pqc-evaluation-tools/wiki/Installation-Instructions) page.
+For further information on the main setup script's usage, please refer to the main [Installation Instructions](https://github.com/crt26/PQC-LEO/wiki/Installation-Instructions) page.
 
 ## cleaner.sh
 This utility script is used for cleaning up files generated during the compiling and benchmarking processes. It provides options for uninstalling libraries (which includes deleting generated `__pycache__` directories), clearing old benchmarking results, and removing generated TLS keys. Users can choose to perform individual cleanup actions or both, based on their needs.

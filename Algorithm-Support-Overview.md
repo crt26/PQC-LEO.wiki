@@ -1,5 +1,5 @@
 ## Support Overview
-This section of the wiki outlines the Key Encapsulation Mechanisms (KEMs) and digital signature algorithms supported by this project, based on its upstream cryptographic dependencies: Liboqs, OQS-Provider, and OpenSSL. While the PQC-Evaluation-Tools project integrates nearly all algorithms from these libraries, there are a few exceptions.
+This section of the wiki outlines the Key Encapsulation Mechanisms (KEMs) and digital signature algorithms supported by this project, based on its upstream cryptographic dependencies: Liboqs, OQS-Provider, and OpenSSL. While the PQC-LEO project integrates nearly all algorithms from these libraries, there are a few exceptions.
 
 It contains comprehensive lists of all supported PQC algorithms, along with any exclusions and the rationale behind them.
 
@@ -8,9 +8,9 @@ It contains comprehensive lists of all supported PQC algorithms, along with any 
 ## Supported Algorithms by Library
 The following pages provide detailed information on the algorithms supported by each cryptographic library, including any exclusions specific to this project:
 
-- [Liboqs Algorithms](https://github.com/crt26/pqc-evaluation-tools/wiki/Liboqs-Algorithm-Support)
-- [OpenSSL Algorithms](https://github.com/crt26/pqc-evaluation-tools/wiki/OpenSSL-Algorithm-Support)
-- [OQS-Provider Algorithms](https://github.com/crt26/pqc-evaluation-tools/wiki/OQS-Provider-Algorithm-Support)
+- [Liboqs Algorithms](https://github.com/crt26/PQC-LEO/wiki/Liboqs-Algorithm-Support)
+- [OpenSSL Algorithms](https://github.com/crt26/PQC-LEO/wiki/OpenSSL-Algorithm-Support)
+- [OQS-Provider Algorithms](https://github.com/crt26/PQC-LEO/wiki/OQS-Provider-Algorithm-Support)
 
 ## Dependency Usage by Testing Category
 Different testing categories within this project rely on distinct combinations of upstream cryptographic dependencies. The table below summarises which libraries are used in each context:

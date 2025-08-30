@@ -10,13 +10,13 @@ This tool supports all PQC and Hybrid-PQC algorithms available through OpenSSL 3
 
 Additional information on the excluded algorithms can be found in the OpenSSL and OQS-Provider subsections in the following project documentation:
 
-[Algorithm Support Overview](https://github.com/crt26/pqc-evaluation-tools/wiki/Algorithm-Support-Overview)
+[Algorithm Support Overview](https://github.com/crt26/PQC-LEO/wiki/Algorithm-Support-Overview)
 
 ## Usage Guides
 To conduct the PQC TLS performance testing using the PQC implementations available in the OpenSSL(3.5.0) and OQS-Provider libraries, please refer to the following wiki pages:
 
-- [Preparing the TLS Testing Environment](https://github.com/crt26/pqc-evaluation-tools/wiki/Preparing-the-TLS-Testing-Environment)
-- [Conducting TLS Performance Testing](https://github.com/crt26/pqc-evaluation-tools/wiki/Conducting-TLS-Performance-Testing)
+- [Preparing the TLS Testing Environment](https://github.com/crt26/PQC-LEO/wiki/Preparing-the-TLS-Testing-Environment)
+- [Conducting TLS Performance Testing](https://github.com/crt26/PQC-LEO/wiki/Conducting-TLS-Performance-Testing)
 
 Additionally, for further information on the advanced TLS testing customisation options, please refer to the following wiki page:
-- [Advanced TLS Testing Customisation](https://github.com/crt26/pqc-evaluation-tools/wiki/Advanced-TLS-Testing-Customisation)
+- [Advanced TLS Testing Customisation](https://github.com/crt26/PQC-LEO/wiki/Advanced-TLS-Testing-Customisation)

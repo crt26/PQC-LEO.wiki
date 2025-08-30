@@ -1,5 +1,5 @@
 ## Additional External Documentation
-Below is a set of links to external documentation that may be beneficial when using or modifying the PQC-Evaluation-Tools project or to help better understand the subject area.
+Below is a set of links to external documentation that may be beneficial when using or modifying the PQC-LEO project or to help better understand the subject area.
 
 ## Open Quantum Safe Documentation
 

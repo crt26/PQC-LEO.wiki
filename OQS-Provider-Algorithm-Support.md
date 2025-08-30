@@ -11,7 +11,7 @@ Certain variations of the supported digital signature schemes are excluded from 
 - **SNOVA Scheme Variations**
 - **CROSSrsdp256small**
 
-These schemes remain available for use in the TLS speed tests that the PQC-Evaluation-Tools provides using the OpenSSL `speed` tool. 
+These schemes remain available for use in the TLS speed tests that the PQC-LEO provides using the OpenSSL `speed` tool. 
 
 Whilst a significant number of these scheme variations can not be used in TLS Handshake testing, there are the following exceptions:
 
@@ -28,8 +28,8 @@ With the introduction of native PQC support in OpenSSL 3.5.0, the OQS-Provider a
 For further details on algorithm support, compatibility, HQC implementation issues, or enabling algorithms disabled by default, see:
 
 - [OQS-Provider Notice](https://github.com/open-quantum-safe/oqs-provider?tab=readme-ov-file#35-and-greater)
-- [Advanced Setup Configuration Guide](https://github.com/crt26/pqc-evaluation-tools/wiki/Advanced-Setup-Configuration-Guide)
-- [Project Disclaimer](https://github.com/crt26/pqc-evaluation-tools/wiki/Project-Disclaimer)
+- [Advanced Setup Configuration Guide](https://github.com/crt26/PQC-LEO/wiki/Advanced-Setup-Configuration-Guide)
+- [Project Disclaimer](https://github.com/crt26/PQC-LEO/wiki/Project-Disclaimer)
 
 ## Supported KEM Algorithms
 

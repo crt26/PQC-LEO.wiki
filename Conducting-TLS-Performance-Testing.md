@@ -98,5 +98,5 @@ To skip automatic parsing and only output the raw test results, pass the `--disa
 
 For complete details on parsing functionality and a breakdown of the collected PQC TLS performance metrics, refer to the following documentation:
 
-- [Parsing Performance Results Usage Guide](https://github.com/crt26/pqc-evaluation-tools/wiki/Parsing-Performance-Results)
-- [Performance Metrics Guide](https://github.com/crt26/pqc-evaluation-tools/wiki/Performance-Metrics-Guide)
+- [Parsing Performance Results Usage Guide](https://github.com/crt26/PQC-LEO/wiki/Parsing-Performance-Results)
+- [Performance Metrics Guide](https://github.com/crt26/PQC-LEO/wiki/Performance-Metrics-Guide)

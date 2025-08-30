@@ -1,6 +1,6 @@
 ## Licence
 
-This project is licensed under the MIT License – see the [LICENSE](https://github.com/crt26/pqc-evaluation-tools/blob/main/LICENSE) file for details.
+This project is licensed under the MIT License – see the [LICENSE](https://github.com/crt26/PQC-LEO/blob/main/LICENSE) file for details.
 
 ## Acknowledgements
 
