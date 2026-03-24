@@ -16,7 +16,7 @@ Key tasks performed include:
 
 - Installing all required system and Python dependencies (e.g., OpenSSL dev packages, CMake, Valgrind)
 
-- Downloading and compiling OpenSSL 3.5.0
+- Downloading and compiling OpenSSL 3.6.1
 
 - Cloning and building the last-tested or latest versions of Liboqs and OQS-Provider
 
@@ -82,7 +82,7 @@ python3 get_algorithms.py 1
 ```
 
 ## configure-openssl-cnf.sh
-This utility script manages the modification of the OpenSSL 3.5.0 openssl.cnf configuration file to support different stages of the PQC testing pipeline. It adjusts cryptographic provider settings and default group directives as required for:
+This utility script manages the modification of the OpenSSL 3.6.1 openssl.cnf configuration file to support different stages of the PQC testing pipeline. It adjusts cryptographic provider settings and default group directives as required for:
 
 - Initial setup
 

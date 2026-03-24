@@ -18,14 +18,14 @@ Different testing categories within this project rely on distinct combinations o
 | **Testing Category**              | **Dependencies Used**       |
 |-----------------------------------|-----------------------------|
 | Computational Performance Testing | Liboqs                      |
-| TLS Handshake Testing             | OpenSSL 3.5.0, OQS-Provider |
-| OpenSSL speed Benchmarking        | OpenSSL 3.5.0, OQS-Provider |
+| TLS Handshake Testing             | OpenSSL 3.6.1, OQS-Provider |
+| OpenSSL speed Benchmarking        | OpenSSL 3.6.1, OQS-Provider |
 
 Although the OQS-Provider depends on Liboqs for algorithm implementations, it exposes a different set of algorithms. As such, its supported algorithms are documented separately in this guide.
 
 ## External Documentation
-For additional reference, the upstream dependency documentation can be found here:
+For additional reference, the upstream dependency documentation corresponding to the pinned versions used by PQC-LEO can be found below:
 
-- [Liboqs Supported Algorithms](https://github.com/open-quantum-safe/liboqs?tab=readme-ov-file#supported-algorithms)
-- [OpenSSL Supported PQC Algorithms](https://github.com/openssl/openssl/releases/tag/openssl-3.5.0)
-- [OQS-Provider Supported Algorithms](https://github.com/open-quantum-safe/oqs-provider/blob/main/ALGORITHMS.md)
+- [Liboqs v0.15.0 – Supported Algorithms](https://github.com/open-quantum-safe/liboqs/tree/97f6b86b1b6d109cfd43cf276ae39c2e776aed80?tab=readme-ov-file#supported-algorithms)
+- [OpenSSL 3.6.1 – PQC Listed in Documentation Overviews](https://docs.openssl.org/3.6/man7/)
+- [OQS-Provider v0.11.0 – Supported Algorithms](https://github.com/open-quantum-safe/oqs-provider/blob/a635e341d6a4624d9bba36d158804762f316fe5e/ALGORITHMS.md)

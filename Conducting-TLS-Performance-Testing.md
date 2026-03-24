@@ -23,6 +23,8 @@ The testing tool will prompt you to enter the parameters for the test. These par
 
 **†** Defines the duration (in seconds) the OpenSSL `s_time` tool will use for each handshake test window. The client will attempt as many TLS handshakes as possible for each algorithm combination during this period.
 
+**Note:** Using durations below 5 seconds may produce `inf` result values for some algorithm combinations. It is recommended to use higher test durations for more consistent results. See the [Inf Result Value Occurrence Details](#inf-result-value-occurrence-details) section of this page for more information.
+
 **††** Defines the duration (in seconds) for benchmarking individual cryptographic operations (e.g., signing or key encapsulation) using the OpenSSL `s_speed` tool.
 
 ### Single Machine Testing
@@ -100,3 +102,16 @@ For complete details on parsing functionality and a breakdown of the collected P
 
 - [Parsing Performance Results Usage Guide](https://github.com/crt26/PQC-LEO/wiki/Parsing-Performance-Results)
 - [Performance Metrics Guide](https://github.com/crt26/PQC-LEO/wiki/Performance-Metrics-Guide)
+
+### Inf Result Value Occurrence Details
+Certain signature/KEM combinations may produce `inf` values for the **"Connections Per User Second"** metric during TLS handshake testing when using shorter test durations (typically below 5 seconds).
+
+PQC-LEO includes safeguards to:
+- warn users when a selected test duration may produce `inf` values
+- exclude affected runs from average calculations while tracking the number of valid runs used
+
+It is recommended to use TLS handshake test durations of **5 seconds or greater** to ensure all runs can be used in average calculations.
+
+For a detailed explanation of this behaviour and how it is handled, please refer to:
+
+- [TLS Handshake Inf Result Handling](https://github.com/crt26/PQC-LEO/wiki/TLS-Handshake-Inf-Result-Handling)

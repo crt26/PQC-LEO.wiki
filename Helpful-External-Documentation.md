@@ -10,16 +10,18 @@ Below is a set of links to external documentation that may be beneficial when us
 ### Liboqs Documentation
 - [Liboqs Webpage](https://openquantumsafe.org/liboqs/)
 - [Liboqs GitHub Page](https://github.com/open-quantum-safe/liboqs)
+- [Liboqs 0.15.0 Release Notes](https://github.com/open-quantum-safe/liboqs/blob/97f6b86b1b6d109cfd43cf276ae39c2e776aed80/RELEASE.md)
 - [Latest Liboqs Release Notes](https://github.com/open-quantum-safe/liboqs/blob/main/RELEASE.md)
 
 ### OQS-Provider Documentation
 - [OQS-Provider Webpage](https://openquantumsafe.org/applications/tls.html#oqs-openssl-provider)
 - [OQS-Provider GitHub Page](https://github.com/open-quantum-safe/oqs-provider)
+- [OQS-Provider 0.11.0 Release Notes](https://github.com/open-quantum-safe/oqs-provider/blob/a635e341d6a4624d9bba36d158804762f316fe5e/RELEASE.md)
 - [Latest OQS-Provider Release Notes](https://github.com/open-quantum-safe/oqs-provider/blob/main/RELEASE.md)
 
 ## OpenSSL and TLS Documentation
-- [OpenSSL(3.5.0) Release](https://github.com/openssl/openssl/releases/tag/openssl-3.5.0)
-- [OpenSSL(3.5.0) Documentation](https://docs.openssl.org/3.5/)
+- [OpenSSL(3.6.1) Release](https://github.com/openssl/openssl/releases/tag/openssl-3.6.1)
+- [OpenSSL(3.6.1) Documentation](https://docs.openssl.org/3.6/)
 - [TLS 1.3 RFC 8446](https://www.rfc-editor.org/rfc/rfc8446)
 
 ## Valgrind Documentation

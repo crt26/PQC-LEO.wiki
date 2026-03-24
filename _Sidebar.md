@@ -26,6 +26,7 @@
   - [PQC Cryptographic Operations](https://github.com/crt26/PQC-LEO/wiki/PQC-Cryptographic-Operations)
   - [PQC Computational Performance Metrics](https://github.com/crt26/PQC-LEO/wiki/PQC-Computational-Performance-Metrics)
   - [PQC TLS Performance Metrics](https://github.com/crt26/PQC-LEO/wiki/PQC-TLS-Performance-Metrics)
+- [TLS Handshake Inf Result Handling](https://github.com/crt26/PQC-LEO/wiki/TLS-Handshake-Inf-Result-Handling)
 
 ### Supported Cryptographic Algorithms
 - [Algorithm Support Overview](https://github.com/crt26/PQC-LEO/wiki/Algorithm-Support-Overview)

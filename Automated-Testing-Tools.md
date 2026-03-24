@@ -21,7 +21,7 @@ For detailed usage instructions, please refer to:
 > **Notice:** Memory profiling for Falcon algorithm variants is currently non-functional on **ARM** systems due to issues with the scheme and the Valgrind Massif tool. Please see the [bug report](https://github.com/open-quantum-safe/liboqs/issues/1761) for details. Testing and parsing remain fully functional for all other algorithms.
 
 ## TLS Performance Testing
-This tool benchmarks the performance of PQC, Hybrid-PQC, and classical algorithms when used in the TLS 1.3 protocol. It utilises the PQC implementations natively available in OpenSSL 3.5.0 and those added via the OQS-Provider.
+This tool benchmarks the performance of PQC, Hybrid-PQC, and classical algorithms when used in the TLS 1.3 protocol. It utilises the PQC implementations natively available in OpenSSL 3.6.1 and those added via the OQS-Provider.
 
 It conducts two types of testing:
 
@@ -34,6 +34,8 @@ Testing can be performed on a single machine or across two machines connected vi
 For detailed usage instructions, please refer to:
 
 [PQC TLS Performance Testing](https://github.com/crt26/PQC-LEO/wiki/PQC-TLS-Performance-Testing)
+
+>**Notice:** The versions of project dependencies used in PQC-LEO version 0.5.0 contains a known issue where certain signature/KEM combinations may produce values of `inf` for "Connections Per User Second" results in TLS handshake testing when using smaller testing windows. Please refer to the [TLS Handshake Inf Result Handling](https://github.com/crt26/PQC-LEO/wiki/TLS-Handshake-Inf-Result-Handling) page for further information.
 
 ## Testing Output Files
 After the testing has been completed, unparsed results and automatically parsed results will be stored in the generated `test_data/` directory:
