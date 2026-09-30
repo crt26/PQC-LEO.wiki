@@ -1,0 +1,92 @@
+## Algorithm Support Summary
+OpenSSL 4.0.2 includes native support for the NIST-standardised PQC algorithms **ML-KEM**, **ML-DSA**, and **SLH-DSA**. This project integrates these algorithms for TLS benchmarking where possible. However, some limitations affect their usage in performance testing and handshake scenarios.
+
+The TLS handshake transmission cost test uses the same algorithm lists as standard TLS handshake testing. Consequently, an algorithm marked as supporting TLS handshake testing also supports the bytes test, while handshake exclusions apply to both categories.
+
+### Known Limitations
+- **SLH-DSA** is currently not supported by the OpenSSL `speed` utility, making it unavailable for cryptographic performance benchmarking.
+
+- **SLH-DSA** while supported at the provider level (e.g., for certificate generation), has not yet been integrated into OpenSSL's TLS stack (`s_client`, `s_server`, `speed`). Its inclusion in TLS 1.3 is under consideration via this [IETF draft](https://datatracker.ietf.org/doc/html/draft-reddy-tls-slhdsa-01). Until then, SPHINCS+ from the OQS-Provider will be used as a placeholder for stateless hash-based signatures in TLS tests.
+  
+- The **X448MLKEM1024** Hybrid-PQC KEM is implemented and supported by OpenSSL's `speed` tool, but not registered as a TLS group. It is excluded from TLS handshake and transmission cost testing, though it remains available for TLS speed testing within this project.
+
+### Classical Algorithm Benchmarks
+To provide performance baselines for comparison, TLS handshake, TLS speed, and transmission-cost testing includes a set of classical digital signature algorithms, key-exchange groups, and TLS 1.3 ciphersuites. Every supported classical signing algorithm is tested with every supported key-exchange-group and ciphersuite combination. However, in TLS speed testing, only the signing and key-exchange algorithms are benchmarked, excluding ciphersuites. The complete lists are provided in the classical algorithm tables below.
+
+RSA-PSS is supported for TLS handshake, transmission-cost, and TLS operations energy usage testing. However, it is not supported for standard TLS speed testing. The absence of RSA-PSS in standard TLS speed testing is due to the limitations of the `openssl speed` command interface, which does not provide a separate RSA-PSS selector or result category. Instead, it only exposes size-based RSA selectors (e.g., `rsa2048`, `rsa3072`, `rsa4096`) that benchmark the standard RSA/PKCS#1 v1.5 path.
+
+These configurations help assess the overhead and feasibility of PQC adoption in real-world contexts by providing a comprehensive comparison of performance metrics.
+
+### Supported Algorithms for Energy Usage Evaluations
+Algorithms provided by OpenSSL that are used within standard TLS handshake and TLS speed testing are also supported for energy usage evaluation testing. However, there are the following exceptions for Hybrid-PQC TLS speed energy usage testing. This is due to the current version of OpenSSL not providing encoding paths for the Hybrid-PQC KEM algorithms, preventing key export and file-based cryptographic operations required by the benchmarking process. This will continue to be reviewed in future releases of PQC-LEO to provide support for these algorithms in energy usage testing where possible.
+
+**Unsupported Algorithms for TLS Speed Energy Usage Testing:**
+- X25519MLKEM768
+- X448MLKEM1024
+- SecP256r1MLKEM768
+- SecP384r1MLKEM1024
+- curveSM2MLKEM768
+
+### Supported PQC KEM Algorithms
+
+| **Algorithm Name** | **Hybrid Algorithm (*)** | **TLS Handshake Test Support (*)** | **OpenSSL Speed Test Support (*)** | **TLS Handshake Bytes Test Support (*)** |
+|--------------------|--------------------------|------------------------------------|------------------------------------|------------------------------------------|
+| MLKEM512           |                          |                  *                 |                  *                 |                     *                    |
+| MLKEM768           |                          |                  *                 |                  *                 |                     *                    |
+| MLKEM1024          |                          |                  *                 |                  *                 |                     *                    |
+| X25519MLKEM768     |             *            |                  *                 |                  *                 |                     *                    |
+| X448MLKEM1024      |             *            |                                    |                  *                 |                                          |
+| SecP256r1MLKEM768  |             *            |                  *                 |                  *                 |                     *                    |
+| SecP384r1MLKEM1024 |             *            |                  *                 |                  *                 |                     *                    |
+| curveSM2MLKEM768   |             *            |                  *                 |                  *                 |                     *                    |
+
+### Supported PQC Digital Signature Algorithms
+
+| **Algorithm Name** | **Hybrid Algorithm (*)** | **TLS Handshake Test Support (*)** | **OpenSSL Speed Test Support (*)** | **TLS Handshake Bytes Test Support (*)** |
+|--------------------|--------------------------|------------------------------------|------------------------------------|------------------------------------------|
+| MLDSA44            |                          |                  *                 |                  *                 |                     *                    |
+| MLDSA65            |                          |                  *                 |                  *                 |                     *                    |
+| MLDSA87            |                          |                  *                 |                  *                 |                     *                    |
+
+### Supported Classical Digital Signature Algorithms
+
+| **Algorithm Name** | **TLS Handshake Test Support (*)** | **OpenSSL Speed Test Support (*)** | **TLS Operations Energy Test Support (*)** | **TLS Handshake Bytes Test Support (*)** |
+|--------------------|:----------------------------------:|:----------------------------------:|:------------------------------------------:|:----------------------------------------:|
+| RSA_2048           |                  *                 |                  *                 |                      *                     |                     *                    |
+| RSA_3072           |                  *                 |                  *                 |                      *                     |                     *                    |
+| RSA_4096           |                  *                 |                  *                 |                      *                     |                     *                    |
+| RSA-PSS_2048       |                  *                 |                                    |                      *                     |                     *                    |
+| RSA-PSS_3072       |                  *                 |                                    |                      *                     |                     *                    |
+| RSA-PSS_4096       |                  *                 |                                    |                      *                     |                     *                    |
+| prime256v1         |                  *                 |                  *                 |                      *                     |                     *                    |
+| secp384r1          |                  *                 |                  *                 |                      *                     |                     *                    |
+| secp521r1          |                  *                 |                  *                 |                      *                     |                     *                    |
+| ed25519            |                  *                 |                  *                 |                      *                     |                     *                    |
+| ed448              |                  *                 |                  *                 |                      *                     |                     *                    |
+| brainpoolP256r1    |                  *                 |                  *                 |                      *                     |                     *                    |
+| brainpoolP384r1    |                  *                 |                  *                 |                      *                     |                     *                    |
+| brainpoolP512r1    |                  *                 |                  *                 |                      *                     |                     *                    |
+
+The blank OpenSSL speed-test cells for `RSA-PSS_*` indicate that `openssl speed` does not produce a distinct RSA-PSS benchmark category. They do not indicate that RSA-PSS is unsupported by OpenSSL or TLS.
+
+### Supported Classical Key Exchange Algorithms
+
+| **Key Exchange Group** | **TLS Handshake Test Support (*)** | **OpenSSL Speed Test Support (*)** | **TLS Operations Energy Test Support (*)** | **TLS Handshake Bytes Test Support (*)** |
+|------------------------|:----------------------------------:|:----------------------------------:|:------------------------------------------:|:----------------------------------------:|
+| x25519                 |                  *                 |                  *                 |                      *                     |                     *                    |
+| x448                   |                  *                 |                  *                 |                      *                     |                     *                    |
+| secp256r1              |                  *                 |                  *                 |                      *                     |                     *                    |
+| secp384r1              |                  *                 |                  *                 |                      *                     |                     *                    |
+| secp521r1              |                  *                 |                  *                 |                      *                     |                     *                    |
+| brainpoolP256r1tls13   |                  *                 |                  *                 |                      *                     |                     *                    |
+| brainpoolP384r1tls13   |                  *                 |                  *                 |                      *                     |                     *                    |
+| brainpoolP512r1tls13   |                  *                 |                  *                 |                      *                     |                     *                    |
+
+### Supported Classical Ciphersuites
+
+| **Ciphersuite**              | **TLS Handshake Test Support (*)** | **OpenSSL Speed Test Support (*)** | **TLS Operations Energy Test Support (*)** | **TLS Handshake Bytes Test Support (*)** |
+|------------------------------|:----------------------------------:|:----------------------------------:|:------------------------------------------:|:----------------------------------------:|
+| TLS_AES_128_GCM_SHA256       |                  *                 |                                    |                                            |                     *                    |
+| TLS_AES_256_GCM_SHA384       |                  *                 |                                    |                                            |                     *                    |
+| TLS_CHACHA20_POLY1305_SHA256 |                  *                 |                                    |                                            |                     *                    |
+| TLS_AES_128_CCM_SHA256       |                  *                 |                                    |                                            |                     *                    |
