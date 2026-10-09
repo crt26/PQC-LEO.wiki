@@ -109,13 +109,16 @@ For complete details on parsing functionality and a breakdown of the collected P
 - [Performance Metrics Guide](https://github.com/crt26/PQC-LEO/wiki/Performance-Metrics-Guide)
 
 ### Inf Result Value Occurrence Details
-Certain signature/KEM combinations may produce `inf` values for the **"Connections Per User Second"** metric during TLS handshake testing when using shorter test durations (typically below 5 seconds).
+Certain PQC, Hybrid-PQC, and classical algorithm combinations may produce `inf` values for the **"Connections Per User Second"** metric during TLS handshake testing when using shorter test durations (typically below 5 seconds).
 
 PQC-LEO includes safeguards to:
-- warn users when a selected test duration may produce `inf` values
-- exclude affected runs from average calculations while tracking the number of valid runs used
 
-It is recommended to use TLS handshake test durations of **5 seconds or greater** to ensure all runs can be used in average calculations.
+- warn users when a selected test duration may produce `inf` values
+- exclude rows containing `inf` from average calculations while tracking the number of valid runs used
+
+For each algorithm combination, session ID first-use and reuse results are handled independently. If no valid runs remain, `N/A` is used for the averaged metrics and the number of runs used is recorded as 0.
+
+It is recommended to use TLS handshake test durations of **5 seconds or greater** to minimise the likelihood of `inf` values occurring. However, this does not guarantee that all runs can be used in average calculations.
 
 For a detailed explanation of this behaviour and how it is handled, please refer to:
 

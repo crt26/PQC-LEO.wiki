@@ -17,8 +17,8 @@ Whilst a significant number of these scheme variations cannot be used in TLS han
 | UOV        | OV_Ip_pkc, p256_OV_Ip_pkc, OV_Ip_pkc_skc, p256_OV_Ip_pkc_skc                                                                                   |
 | SNOVA      | snova2454, p256_snova2454, snova2454esk, p256_snova2454esk, snova37172, p256_snova37172, snova2455, p384_snova2455, snova2965, p521_snova2965  |
 
-### OpenSSL 4.0.2 Compatibility
-With native support of various PQC algorithms in OpenSSL 4.0.2, the OQS-Provider automatically disables its implementations of overlapping algorithms (e.g., ML-KEM, ML-DSA, SLH-DSA) to prevent provider conflicts during initialisation. For more information, see the relevant OQS-Provider documentation below.
+### OpenSSL 4.0.3 Compatibility
+With native support of various PQC algorithms in OpenSSL 4.0.3, the OQS-Provider automatically disables its implementations of overlapping algorithms (e.g., ML-KEM, ML-DSA, SLH-DSA) to prevent provider conflicts during initialisation. For more information, see the relevant OQS-Provider documentation below.
 
 #### Supported Algorithms for Energy Usage Testing
 All algorithms supported for TLS handshake testing are also supported for the corresponding TLS handshake energy test. Algorithms covered by TLS speed testing are also evaluated by the separate TLS operations energy test, subject to the encoder-related exceptions listed above.
@@ -26,7 +26,7 @@ All algorithms supported for TLS handshake testing are also supported for the co
 ### Additional Information
 For further details on algorithm support, compatibility, or enabling OQS-Provider algorithms supported by PQC-LEO that are disabled by default, see:
 
-- [OQS-Provider Notice](https://github.com/open-quantum-safe/oqs-provider/tree/1670a8a91bbca997d33e6b6851309d6241cc224c#35-and-greater)
+- [OQS-Provider Notice](https://github.com/open-quantum-safe/oqs-provider/tree/7e9d095aff7967fab9a8ce693e3da5357dc59d58#35-and-greater)
 - [Advanced Setup Configuration Guide](https://github.com/crt26/PQC-LEO/wiki/Advanced-Setup-Configuration-Guide)
 - [Installation Instructions - Choosing the Installation Mode](https://github.com/crt26/PQC-LEO/wiki/Installation-Instructions#choosing-the-installation-mode)
 - [Disclaimer Document](https://github.com/crt26/PQC-LEO/wiki/Project-Disclaimer)
@@ -83,7 +83,7 @@ For further details on algorithm support, compatibility, or enabling OQS-Provide
 | p384_hqc3             |             *            |                  *                 |                  *                 |                     *                    |                           |
 | x448_hqc3             |             *            |                  *                 |                  *                 |                     *                    |                           |
 | p521_hqc5             |             *            |                  *                 |                  *                 |                     *                    |                           |
-| p256_mlkem512         |             *            |                  *                 |                  *                 |                     *                    |                           |
+| SecP256r1MLKEM512     |             *            |                  *                 |                  *                 |                     *                    |                           |
 | x25519_mlkem512       |             *            |                  *                 |                  *                 |                     *                    |                           |
 | bp256_mlkem512        |             *            |                  *                 |                  *                 |                     *                    |                           |
 | p384_mlkem768         |             *            |                  *                 |                  *                 |                     *                    |                           |
@@ -139,11 +139,11 @@ For further details on algorithm support, compatibility, or enabling OQS-Provide
 | OV_Ip                     |                          |                                    |                  *                 |                                          |             *             |
 | OV_III                    |                          |                                    |                  *                 |                                          |             *             |
 | OV_V                      |                          |                                    |                  *                 |                                          |             *             |
-| OV_Is_pkc                 |                          |                                    |                  *                 |                                          |             *             |
+| OV_Is_pkc                 |                          |                                    |                  *                 |                                          |                           |
 | OV_Ip_pkc                 |                          |                  *                 |                  *                 |                     *                    |                           |
 | OV_III_pkc                |                          |                                    |                  *                 |                                          |             *             |
 | OV_V_pkc                  |                          |                                    |                  *                 |                                          |             *             |
-| OV_Is_pkc_skc             |                          |                                    |                  *                 |                                          |             *             |
+| OV_Is_pkc_skc             |                          |                                    |                  *                 |                                          |                           |
 | OV_Ip_pkc_skc             |                          |                  *                 |                  *                 |                     *                    |                           |
 | OV_III_pkc_skc            |                          |                                    |                  *                 |                                          |             *             |
 | OV_V_pkc_skc              |                          |                                    |                  *                 |                                          |             *             |
@@ -151,11 +151,11 @@ For further details on algorithm support, compatibility, or enabling OQS-Provide
 | p256_OV_Ip                |             *            |                                    |                  *                 |                                          |             *             |
 | p384_OV_III               |             *            |                                    |                  *                 |                                          |             *             |
 | p521_OV_V                 |             *            |                                    |                  *                 |                                          |             *             |
-| p256_OV_Is_pkc            |             *            |                                    |                  *                 |                                          |             *             |
+| p256_OV_Is_pkc            |             *            |                                    |                  *                 |                                          |                           |
 | p256_OV_Ip_pkc            |             *            |                  *                 |                  *                 |                     *                    |                           |
 | p384_OV_III_pkc           |             *            |                                    |                  *                 |                                          |             *             |
 | p521_OV_V_pkc             |             *            |                                    |                  *                 |                                          |             *             |
-| p256_OV_Is_pkc_skc        |             *            |                                    |                  *                 |                                          |             *             |
+| p256_OV_Is_pkc_skc        |             *            |                                    |                  *                 |                                          |                           |
 | p256_OV_Ip_pkc_skc        |             *            |                  *                 |                  *                 |                     *                    |                           |
 | p384_OV_III_pkc_skc       |             *            |                                    |                  *                 |                                          |             *             |
 | p521_OV_V_pkc_skc         |             *            |                                    |                  *                 |                                          |             *             |

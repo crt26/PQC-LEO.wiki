@@ -1,5 +1,5 @@
 ## Benchmarking Tool Overview
-This tool provides automated testing for TLS 1.3 handshake transmission costs using Post-Quantum Cryptography (PQC), Hybrid-PQC, and classical algorithms. It measures the number of bytes sent and received during one-way and mutually authenticated TLS handshakes for every supported signing-algorithm/KEM pairing and classical signing-algorithm/key-exchange-group/ciphersuite combination. It utilises the PQC, Hybrid-PQC, and classical algorithms integrated into OpenSSL 4.0.2 and the OQS-Provider library.
+This tool provides automated testing for TLS 1.3 handshake transmission costs using Post-Quantum Cryptography (PQC), Hybrid-PQC, and classical algorithms. It measures the number of bytes sent and received during one-way and mutually authenticated TLS handshakes for every supported signing-algorithm/KEM pairing and classical signing-algorithm/key-exchange-group/ciphersuite combination. It utilises the PQC, Hybrid-PQC, and classical algorithms integrated into OpenSSL 4.0.3 and the OQS-Provider library.
 
 The tool performs both one-way and mutual authentication for every supported PQC, Hybrid-PQC, and classical algorithm configuration. The results are outputted as CSV files, with each file containing the handshake transmission costs for a specific algorithm category. 
 
@@ -10,7 +10,7 @@ The automated testing tool is currently only supported on the following devices:
 - ARM Linux devices using a 64-bit Debian-based Operating System
 
 ## Supported Algorithms
-This tool supports PQC and Hybrid-PQC algorithms available through OpenSSL 4.0.2 and the OQS-Provider, with a small number excluded because of known incompatibilities and dependency limitations. It also supports various classical digital signature, key-exchange-group, and ciphersuite combinations which can be used as a baseline to compare PQC/Hybrid-PQC results to.
+This tool supports PQC and Hybrid-PQC algorithms available through OpenSSL 4.0.3 and the OQS-Provider, with a small number excluded because of known incompatibilities and dependency limitations. It also supports various classical digital signature, key-exchange-group, and ciphersuite combinations which can be used as a baseline to compare PQC/Hybrid-PQC results to.
 
 The algorithms used within this category of testing are the same as those used for TLS handshake performance testing. The supported algorithms are listed in the following project documentation:
 

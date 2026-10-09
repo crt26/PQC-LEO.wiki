@@ -63,7 +63,7 @@ For further context and guidance:
 ## Supported Digital Signature Algorithms
 
 | **Algorithm Name**                      | **Claimed NIST Level** | **Public key size (bytes)** | **Secret key size (bytes)** | **Signature size (bytes)** |
-|-----------------------------------------|------------------------|-----------------------------|-----------------------------|----------------------------|
+|-----------------------------------------|:----------------------:|----------------------------:|----------------------------:|---------------------------:|
 | cross-rsdp-128-balanced                 |            1           |                          77 |                          32 |                      13152 |
 | cross-rsdp-128-fast                     |            1           |                          77 |                          32 |                      18432 |
 | cross-rsdp-128-small                    |            1           |                          77 |                          32 |                      12432 |

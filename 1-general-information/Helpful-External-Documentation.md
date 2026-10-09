@@ -16,12 +16,12 @@ Below is a set of links to external documentation that may be beneficial when us
 ### OQS-Provider Documentation
 - [OQS-Provider Webpage](https://openquantumsafe.org/applications/tls.html#oqs-openssl-provider)
 - [OQS-Provider GitHub Page](https://github.com/open-quantum-safe/oqs-provider)
-- [OQS-Provider 0.11.0+ Release Notes](https://github.com/open-quantum-safe/oqs-provider/blob/1670a8a91bbca997d33e6b6851309d6241cc224c/RELEASE.md)
+- [OQS-Provider 0.12.0 Release Notes](https://github.com/open-quantum-safe/oqs-provider/blob/7e9d095aff7967fab9a8ce693e3da5357dc59d58/RELEASE.md)
 - [Latest OQS-Provider Release Notes](https://github.com/open-quantum-safe/oqs-provider/blob/main/RELEASE.md)
 
 ## OpenSSL and TLS Documentation
-- [OpenSSL(4.0.2) Release](https://github.com/openssl/openssl/releases/tag/openssl-4.0.2)
-- [OpenSSL(4.0.2) Documentation](https://docs.openssl.org/4.0/)
+- [OpenSSL(4.0.3) Release](https://github.com/openssl/openssl/releases/tag/openssl-4.0.3)
+- [OpenSSL(4.0.3) Documentation](https://docs.openssl.org/4.0/)
 - [TLS 1.3 RFC 8446](https://www.rfc-editor.org/rfc/rfc8446)
 
 ## Valgrind Documentation

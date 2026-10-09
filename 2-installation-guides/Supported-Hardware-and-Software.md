@@ -21,11 +21,11 @@ This version of the repository has been fully tested with the following library 
 
 - Liboqs Version: 0.16.0
 
-- OQS-Provider Version 0.11.0+
+- OQS-Provider Version 0.12.0
 
-- OpenSSL Version 4.0.2
+- OpenSSL Version 4.0.3
 
-By default, this repository is configured to use the **last tested versions** of the OQS libraries. This helps ensure that all automation scripts operate reliably with known working versions. The listed OpenSSL version remains fixed at 4.0.2 to maintain compatibility with the OQS-Provider library and the project's performance testing tools.
+By default, this repository is configured to use the **last tested versions** of the OQS libraries. This helps ensure that all automation scripts operate reliably with known working versions. The listed OpenSSL version remains fixed at 4.0.3 to maintain compatibility with the OQS-Provider library and the project's performance testing tools.
 
 While this setup maximises reliability, users who need access to more recent updates may configure the setup process accordingly. However, please note that the OQS libraries are still in active development, and upstream changes may occasionally break compatibility with this project’s automation scripts. This is detailed further in the [Installation Instructions](https://github.com/crt26/PQC-LEO/wiki/Installation-Instructions) page.
 
