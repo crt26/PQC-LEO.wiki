@@ -20,23 +20,27 @@ The script accepts the passing of various command-line arguments when called, wh
 
 **Accepted Script Arguments:**
 
-| **Flag**                         | **Description**                                                                                                                       |
-|----------------------------------|---------------------------------------------------------------------------------------------------------------------------------------|
-| `--server-control-port=<PORT>`   | Set the server control port   (1024-65535)                                                                                            |
-| `--client-control-port=<PORT>`   | Set the client control port   (1024-65535)                                                                                            |
-| `--s-server-port=<PORT>`         | Set the OpenSSL S_Server port (1024-65535)                                                                                            |
-| `--control-sleep-time=<TIME>`    | Set the control sleep time in seconds (integer or float)                                                                              |
-| `--disable-control-sleep`        | Disable the control signal sleep time                                                                                                 |
-| `--enable-energy-testing`        | Enable energy testing, ensure the power measurement device is connected and configured correctly                                      |
-| `--use-custom-eng-control-ports` | Enable the use of custom network control ports for energy testing control signalling (requires --enable-energy-testing to be enabled) |
-| `--use-custom-sys-state`         | If performing energy testing, use custom system state values for the test instead of the default values.                              |
-| `--help`                         | Display the help message                                                                                                              |
+| **Flag**                            | **Description**                                                                                                                                          |
+|-------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `--server-control-port=<PORT>`      | Set the server control port   (1024-65535)                                                                                                               |
+| `--client-control-port=<PORT>`      | Set the client control port   (1024-65535)                                                                                                               |
+| `--s-server-port=<PORT>`            | Set the OpenSSL S_Server port (1024-65535)                                                                                                               |
+| `--control-sleep-time=<TIME>`       | Set the control sleep time in seconds (integer or float)                                                                                                 |
+| `--disable-control-sleep`           | Disable the control signal sleep time                                                                                                                    |
+| `--disable-result-parsing`          | Disable the automatic result parsing for the test suite                                                                                                  |
+| `--enable-energy-testing`           | Enable energy testing, ensure the power measurement device is connected and configured correctly                                                         |
+| `--use-custom-eng-control-ports`    | Enable the use of custom network control ports for energy testing control signalling (requires --enable-energy-testing to be enabled)                    |
+| `--use-custom-sys-state`            | If performing energy testing, use custom system state values for the test instead of the default values.                                                 |
+| `--energy-baseline-duration=<TIME>` | Set the energy baseline measurement duration in positive whole seconds (default: 60 seconds). Requires --enable-energy-testing to be enabled.            |
+| `--help`                            | Display the help message                                                                                                                                 |
 
 ## tls_handshake_test_server.sh
 This script handles the server-side operations for the automated TLS handshake performance testing. It tests PQC and Hybrid-PQC digital signature/KEM pairings, as well as every configured classical digital signature, key-exchange-group, and ciphersuite combination. The script includes error handling and coordinates with the client to retry failed tests using control signalling. This script is intended to be called only by the `pqc_tls_performance_test.sh` script and **cannot be run manually**.
 
 ## tls_handshake_test_client.sh
 This script handles the client-side operations for the automated TLS handshake performance testing. It tests PQC and Hybrid-PQC digital signature/KEM pairings, as well as every configured classical digital signature, key-exchange-group, and ciphersuite combination. The script includes error handling and coordinates with the server to retry failed tests using control signalling. This script is intended to be called only by the `pqc_tls_performance_test.sh` script and **cannot be run manually**.
+
+When energy usage testing is enabled, the client script will gather a baseline measurement before beginning the handshake tests. The duration is passed from the controller script through the `ENERGY_BASELINE_DURATION` environment variable. If this variable is unset or empty, the script will use the default duration of 60 seconds.
 
 ## tls_speed_test.sh
 This script performs TLS cryptographic operation benchmarking with OpenSSL's `speed` command. It tests PQC and Hybrid-PQC digital signature and KEM operations implemented natively or through the OQS-Provider, together with a set of classical signature and key-exchange operations. Raw results are separated into `pqc`, `hybrid`, and `classic` speed directories. This script is intended to be called only by the `pqc_tls_performance_test.sh` script and **cannot be run manually**. It is only called if the machine or current shell has been designated as the client (depending on whether single-machine or separate-machine testing is performed).

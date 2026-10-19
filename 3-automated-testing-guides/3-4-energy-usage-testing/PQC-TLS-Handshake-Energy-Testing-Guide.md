@@ -1,14 +1,16 @@
 # Usage Guide Overview
 This wiki page serves as a comprehensive guide for conducting the automated TLS handshake energy usage testing using the tools provided by PQC-LEO. It covers the general requirements for using the testing scripts and details on how to run the testing script.
 
-Please ensure you have read through the information provided within the main [Energy Usage Testing Guide](https://github.com/crt26/PQC-LEO/wiki/PQC-Energy-Usage-Testing#basic-environment-preparation-and-setup-guides) preparing basic environment pages before proceeding, as it provides important information on setting up and configuring the overall testing environment.
+Before proceeding, review the [basic environment preparation and setup guides](https://github.com/crt26/PQC-LEO/wiki/PQC-Energy-Usage-Testing) for instructions on configuring the testing environment.
 
 ## Testing Tool Overview
 The automated TLS handshake energy usage testing utilises the same automation scripts that are used for standard TLS handshake testing, with additional functionality for energy usage testing. The main script responsible for conducting the TLS handshake energy usage testing is the `pqc_tls_performance_test.sh` script located in the `scripts/test_scripts` directory. The automated energy usage testing functionality is integrated into the existing TLS handshake testing when the relevant command line argument `--enable-energy-testing` is passed to the script, which enables the energy usage testing features.
 
-This testing provides insight into the energy usage of using PQC, Hybrid-PQC, and classical algorithms within the context of a TLS handshake. As part of the testing process, the script will automatically handle configuring the system state for energy usage testing, which includes setting the CPU performance to maximum and selecting a specific target CPU core. This helps improve consistency for energy usage evaluation, although background processes and thermal throttling can still affect measurements. Additionally, a **10 second** baseline energy usage reading is taken before the testing process begins, which serves as a reference point for evaluating the energy consumption of the cryptographic operations.
+This testing provides insight into the energy usage of using PQC, Hybrid-PQC, and classical algorithms within the context of a TLS handshake. As part of the testing process, the script will automatically handle configuring the system state for energy usage testing, which includes setting the CPU performance to maximum and selecting a specific target CPU core. This helps improve consistency for energy usage evaluation, although background processes and thermal throttling can still affect measurements. Additionally, a **60 second** baseline energy usage reading is taken by default before the testing process begins, which serves as a reference point for evaluating the energy consumption of the cryptographic operations.
 
-Energy usage metrics are stored on the collection machine, and will be automatically parsed into structured CSV files for analysis.
+The baseline measurement duration can be configured by passing `--energy-baseline-duration=<TIME>` alongside `--enable-energy-testing` when calling the client machine script. The specified duration must be a positive whole number of seconds. The script will report an error if the baseline duration flag is passed without energy usage testing being enabled.
+
+Energy usage metrics are stored on the collection machine and, by default, parsed there into structured CSV files after the collection session completes.
 
 > **Notice:** Support for automated configuration of a system fan is not currently available in the provided testing scripts. This is due to the variety of system types and fan control methods available, making a universal solution challenging. Future versions aim to address this limitation. It is **highly recommended** to manually configure the system fan (if applicable) to a fixed speed before testing to prevent variances in the fan speed during testing impacting the system's power draw, skewing the energy usage results.
 
@@ -28,10 +30,8 @@ It is advised that you first configure the energy meter and collection machine f
 
 Please refer to the [TLS Handshake Testing Guide](https://github.com/crt26/PQC-LEO/wiki/PQC-TLS-Performance-Testing) page for details on setting up the environment for TLS handshake testing, and refer to the [Energy Usage Testing Guide](https://github.com/crt26/PQC-LEO/wiki/PQC-Energy-Usage-Testing) page for details on setting up the energy meter and collection machine for energy usage testing.
 
-Please refer to the [TLS Performance Testing Guide](../tls_performance_testing.md) page for details on setting up the environment for TLS handshake testing, and refer to the [Energy Usage Testing Guide](../pqc_energy_usage_testing.md) page for details on setting up the energy meter and collection machine for energy usage testing.
-
 ## Running the TLS Handshake Energy Usage Testing
-The TLS handshake energy usage testing follows the same overall process as the standard TLS handshake testing. The only additional step is to launch the energy metric collector script on the collection machine and configure it for TLS handshake energy usage testing. For the standard TLS handshake testing setup and execution steps, refer to the [TLS Performance Testing Guide](../tls_performance_testing.md) page.
+The TLS handshake energy usage testing follows the same overall process as the standard TLS handshake testing. The only additional step is to launch the energy metric collector script on the collection machine and configure it for TLS handshake energy usage testing. For the standard TLS handshake testing setup and execution steps, refer to the [TLS Performance Testing Guide](https://github.com/crt26/PQC-LEO/wiki/PQC-TLS-Performance-Testing) page.
 
 When initiating the collection machine script, please ensure to select the `TLS Handshake Performance Energy Testing` collection type when prompted by the script. This will ensure that the collection machine is configured for TLS handshake energy usage testing.
 
@@ -39,10 +39,14 @@ Once the collection machine is configured and the server machine is ready for TL
 
 This flag enables the energy usage testing functionality within the script. It allows the client-side test script to signal the collection machine to poll the energy meter at the appropriate points during testing, while also ensuring that the system state is configured correctly for energy usage measurements.
 
-Example command on the client machine:
-
 ```bash
 ./pqc_tls_performance_test.sh --enable-energy-testing
+```
+
+An example of using this flag to gather a baseline measurement for 120 seconds is as follows:
+
+```bash
+./pqc_tls_performance_test.sh --enable-energy-testing --energy-baseline-duration=120
 ```
 
 ## Configuring the Testing Parameters
@@ -84,11 +88,11 @@ If the user chooses to retain the TLS handshake performance results during clien
 
 `test_data/up_results/tls_performance/machine_x`
 
-The PQC TLS testing script automatically parses these handshake results while skipping TLS speed parsing. The parsed performance results are stored in:
+By default, the PQC TLS testing script parses these handshake results on the client after the suite completes, while skipping TLS speed parsing. The parsed performance results are stored in:
 
 `test_data/results/tls_performance/machine_x`
 
-The energy usage results on the collection machine and the optional handshake performance results on the client machine are parsed independently.
+The energy usage results on the collection machine and the optional handshake performance results on the client machine are parsed independently. To disable parsing of the optional client results, pass `--disable-result-parsing` to `pqc_tls_performance_test.sh` on the client. The collection script's flag below controls only energy result parsing.
 
 To skip automatic parsing and only output the raw test results, pass the `--disable-result-parsing` flag when launching the collection machine script:
 

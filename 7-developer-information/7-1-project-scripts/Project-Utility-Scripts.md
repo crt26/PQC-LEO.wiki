@@ -93,11 +93,13 @@ The utility script accepts the following arguments:
 | 1            | Extracts algorithms for **computational performance testing** (Liboqs algorithms only).                                                                                        |
 | 2            | Extracts algorithms for **computational, TLS performance, TLS operations energy, and TLS handshake transmission cost testing** (Liboqs, OpenSSL, and OQS-Provider algorithms). |
 | 3            | Extracts algorithms for **TLS performance, TLS operations energy, and TLS handshake transmission cost testing** (OpenSSL and OQS-Provider algorithms only).                    |
-| 4            | Parses `ALGORITHMS.md` from OQS-Provider to determine the total number of supported algorithms (used only by `setup.sh`).                                                      |
+| 4            | Parses `ALGORITHMS.md` from OQS-Provider to count supported algorithms (called by `source_code_modifier.sh` during setup).                                                     |
 
 Option `4` is used by the `source_code_modifier.sh` script to obtain the algorithm count when modifying OpenSSL’s `speed.c` during setup. Do not run it manually on a configured installation: the utility script currently clears existing algorithm lists during initialisation, even in this counting mode.
 
-Example usage when running manually:
+When regenerating lists manually, choose option `1` for computational-only lists, option `2` for both computational and TLS lists, or option `3` for TLS lists only. The script clears all existing files in `test_data/alg_lists` during initialisation, before validating the selected option and checking its dependencies. This also happens for option `4` and for an invalid single argument; `--help` exits before initialisation. Back up any customised lists and choose the option that covers every testing category needed in the environment.
+
+Example usage for a computational-only environment:
 
 ```
 cd scripts/utility_scripts
@@ -105,7 +107,7 @@ python3 get_algorithms.py 1
 ```
 
 ## oid_handler.sh
-This utility script manages custom OID environment variable mappings used only during TLS operations energy usage testing. It is an internal helper invoked by the TLS operations energy test script and is **not intended to be called manually**. It supports setting or clearing OID mappings so OpenSSL and OQS-Provider can reference private enterprise OIDs during performance test runs. This is required due to various algorithms included within OQS-Provider not having standardised OID values, which is required for the algorithm to be recognised as valid when being used in manual OpenSSL operations.
+This utility script manages custom OID environment variable mappings used only during TLS operations energy usage testing. It is an internal helper invoked by the TLS operations energy test script and is **not intended to be called manually**. It supports setting or clearing OID mappings so OpenSSL and OQS-Provider can reference private enterprise OIDs during TLS operations energy usage testing. This is required due to various algorithms included within OQS-Provider not having standardised OID values, which is required for the algorithm to be recognised as valid when being used in manual OpenSSL operations.
 
 The utility script must be called with one of the following arguments in order to determine which OID handling operation must be performed:
 

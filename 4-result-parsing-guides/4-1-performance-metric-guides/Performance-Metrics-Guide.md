@@ -4,7 +4,7 @@ This guide provides a comprehensive guide to the PQC computational performance, 
 The benchmarking framework evaluates both the computational performance of cryptographic operations (using Liboqs) and protocol-level performance within TLS 1.3 (using the OQS-Provider integration with OpenSSL).
 
 ## Topics Covered
-This section of the wiki is split into three focused pages, separating core cryptographic concepts from the implementation-specific performance metrics collected through automated testing.
+This section of the wiki is split into five focused pages, separating core cryptographic concepts from the implementation-specific performance metrics collected through automated testing.
 
 - [PQC Cryptographic Operations](https://github.com/crt26/PQC-LEO/wiki/PQC-Cryptographic-Operations):  
   Provides a concise overview of the fundamental operations used in PQC algorithms, including key generation, signing, verification, encapsulation, and decapsulation. This serves as a reference for understanding the performance metrics described in the other sections.

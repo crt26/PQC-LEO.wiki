@@ -1,18 +1,20 @@
 ## Usage Guide Overview
 This wiki page serves as a comprehensive guide for using the automated TLS operations energy usage testing tools provided by PQC-LEO. It covers the general requirements for using the testing scripts and details on how to run the testing script.
 
-Please ensure you have read through the information provided within the main [Energy Usage Testing Guide](https://github.com/crt26/PQC-LEO/wiki/PQC-Energy-Usage-Testing#basic-environment-preparation-and-setup-guides) preparing basic environment pages before proceeding, as it provides important information on setting up and configuring the overall testing environment.
+Before proceeding, review the [basic environment preparation and setup guides](https://github.com/crt26/PQC-LEO/wiki/PQC-Energy-Usage-Testing) for instructions on configuring the testing environment.
 
 ## Testing Tool Overview
-The automated testing script for evaluating TLS operation energy usage is located in the `scripts/test_scripts` directory. Please ensure that the basic environment setup and setup checks have been performed before launching the testing script. For details on environment setup and checks, please refer to the [Energy Usage Testing Guide](../pqc_energy_usage_testing.md).
+The automated testing script for evaluating TLS operation energy usage is located in the `scripts/test_scripts` directory. Please ensure that the basic environment setup and setup checks have been performed before launching the testing script. For details on environment setup and checks, please refer to the [Energy Usage Testing Guide](https://github.com/crt26/PQC-LEO/wiki/PQC-Energy-Usage-Testing).
 
 The provided Bash script uses OpenSSL and the OQS-Provider to automate cryptographic operation testing while an energy collector records the testing machine's energy usage. The generated algorithm lists in `test_data/alg_lists` determine which algorithms are tested. PQC and Hybrid-PQC KEMs are tested for key generation, encapsulation, and decapsulation; PQC, Hybrid-PQC, and classical digital signatures are tested for key generation, signing, and verification; and classical key-exchange algorithms are tested for key generation and shared-secret derivation. Each operation is repeated for a user-configured number of iterations.
 
 The classical signature coverage includes RSA, RSA-PSS, ECDSA, EdDSA, and Brainpool variants. Unlike the standard TLS speed test, this energy test performs the OpenSSL operations directly and can explicitly configure PSS padding. The `RSA_*` categories generate generic RSA keys, while the `RSA-PSS_*` categories generate RSA-PSS-restricted keys; both categories use PSS padding for signing and verification. Classical key-exchange coverage includes X25519, X448, NIST curves, and Brainpool TLS 1.3 groups. See the [Supported Algorithms](https://github.com/crt26/PQC-LEO/wiki/Algorithm-Support-Overview) page for the complete lists and the Hybrid-PQC KEM exclusions that apply to this test.
 
-As part of the testing process, the script will automatically handle configuring the system state for energy usage testing, which includes setting the CPU performance to maximum and selecting a specific target CPU core. This helps improve consistency for energy usage evaluation, although background processes and thermal throttling can still affect measurements. Additionally, a **10 second** baseline energy usage reading is taken before the testing process begins, which serves as a reference point for evaluating the energy consumption of the cryptographic operations.
+As part of the testing process, the script will automatically handle configuring the system state for energy usage testing, which includes setting the CPU performance to maximum and selecting a specific target CPU core. This helps improve consistency for energy usage evaluation, although background processes and thermal throttling can still affect measurements. Additionally, a **60 second** baseline energy usage reading is taken by default before the testing process begins, which serves as a reference point for evaluating the energy consumption of the cryptographic operations.
 
-Energy usage metrics are stored on the collection machine, and will be automatically parsed into structured CSV files for analysis.
+The baseline measurement duration can be configured by passing `--energy-baseline-duration=<TIME>` when calling the testing machine script. The specified duration must be a positive whole number of seconds.
+
+Energy usage metrics are stored on the collection machine and, by default, parsed there into structured CSV files after the collection session completes.
 
 > **Notice:** Support for automated configuration of a system fan is not currently available in the provided testing scripts. This is due to the variety of system types and fan control methods available, making a universal solution challenging. Future versions aim to address this limitation. It is **highly recommended** to manually configure the system fan (if applicable) to a fixed speed before testing to prevent variances in the fan speed during testing impacting the system's power draw, skewing the energy usage results.
 
@@ -20,6 +22,8 @@ Energy usage metrics are stored on the collection machine, and will be automatic
 There are two machines and scripts that must be configured and launched for the energy usage testing process, which include: the collection machine and the testing machine. Each machine has its own respective script that must be launched to ensure the testing process runs smoothly, with the testing machine script responsible for signalling the collection machine to poll the energy meter at the appropriate times during testing.
 
 Please ensure you have thoroughly read the general instructions and environment setup for the collection machine in the [Energy Usage Testing Guide](https://github.com/crt26/PQC-LEO/wiki/PQC-Energy-Usage-Testing) page before proceeding with testing, as it contains important details on setting up the collection machine and energy meter for testing.
+
+Run the commands below from `scripts/test_scripts` on the corresponding machine.
 
 ### Launching the Collection Machine Script
 Once the environment for the collection machine is properly set up, the collection machine script can be launched using the following command:
@@ -39,6 +43,7 @@ Once the environment is ready and the collection machine has been activated, the
 
 Additional command line arguments can be passed to the testing script which enable advanced customisation of the automated testing process. For details of all advanced testing options, please refer to the [Energy Usage Testing Guide](https://github.com/crt26/PQC-LEO/wiki/PQC-Energy-Usage-Testing) page. Of these advanced options, the ones supported by the TLS operations energy usage script are:
 
+- `--energy-baseline-duration=<TIME>`
 - `--use-custom-sys-state`
 - `--use-custom-net-control-ports`
 
@@ -61,12 +66,12 @@ The second set of parameters to be configured is related to the testing paramete
 
 | **Prompt**                                                                          | **What the option sets**                                                                              |
 |-------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------|
-| Enter the number of iterations for each test (e.g., 1000)                           | Number of iterations to be performed for each algorithm's respective cryptographic operations.        |
-| Enter the number of test runs to perform                                            | Number of separate test runs to execute for averaging.                                                |
+| Enter the number of iterations each operation should be run per test (e.g., 1000)   | Number of iterations to be performed for each algorithm's respective cryptographic operations.        |
+| Enter the number of test runs required                                              | Number of separate test runs to execute.                                                              |
 | Enter the energy meter polling rate in milliseconds (0 for no delays between polls) | Polling interval in milliseconds for the energy meter; set `0` for continuous/no delay between polls. |
 
 ## Outputted Results
-After testing completes, the raw output from the TLS operations energy usage testing is stored in:
+After testing completes, the raw output from the TLS operations energy usage testing is stored on the collection machine in:
 
 `test_data/up_results/energy_test_results/tls_operations_energy_results/machine_x`
 

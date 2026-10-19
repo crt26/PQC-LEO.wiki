@@ -3,7 +3,7 @@ This sub-section of the wiki provides reference information for the APIs used by
 
 The pages in this sub-section are intended for developers who need to understand the implementation details of the energy collector tool APIs, rather than information on tool usage. For usage guidance on the collector tools themselves, please refer to the related wiki pages:
 
-- [Computational Energy Testing Tool Usage Guide](https://github.com/crt26/PQC-LEO/wiki/Computational-Energy-Usage-Tool-Usage)
+- [Computational Energy Testing Tool Usage Guide](https://github.com/crt26/PQC-LEO/wiki/Computational-Energy-Tool-Usage)
 - [Energy Collector Tools Usage Guide](https://github.com/crt26/PQC-LEO/wiki/Energy-Usage-Collector-Tools-Usage).
 
 ## Included Pages

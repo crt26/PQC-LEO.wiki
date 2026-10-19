@@ -14,7 +14,7 @@ This tool supports PQC and Hybrid-PQC algorithms available through OpenSSL 4.0.3
 
 The algorithms used within this category of testing are the same as those used for TLS handshake performance testing. The supported algorithms are listed in the following project documentation:
 
-[Supported Algorithms](../supported_algorithms.md)
+[Supported Algorithms](https://github.com/crt26/PQC-LEO/wiki/Algorithm-Support-Overview)
 
 ## Preparing the Testing Environment
 Before running the TLS handshake transmission cost testing tool, please ensure that the following prerequisites are met:

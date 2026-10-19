@@ -1,7 +1,7 @@
 ## Automated Testing Process
 To understand the steps that should be taken to prepare the testing environment for energy usage testing, it is important to first understand the general process that is followed when using the automated testing scripts. The below image details the general steps taken during testing to signal and coordinate the testing and energy data collection process between the testing machine and the collection machine.
 
-<img src="https://github.com/crt26/pqc-leo-v0.6/wiki/_wiki-images/energy-automated-testing-process.png" alt="Automated energy testing process" width="500">
+<img src="https://github.com/crt26/PQC-LEO/wiki/_wiki-images/energy-automated-testing-process.png" alt="Automated energy testing process" width="500">
 
 The control signalling and coordination process between the testing machine and the collection machine is facilitated through the use of a communication channel between the two machines. The communication channel is used to indicate when testing is starting and stopping, which in turn signals when energy data collection should start and stop on the collection machine.
 
@@ -44,7 +44,7 @@ This section provides the general steps to configure the environment for testing
 ### Standard Testing Environment Layout
 When using the automated testing scripts and collection tools provided by PQC-LEO, the testing environment will follow this general structure:
 
-<img src="https://github.com/crt26/pqc-leo-v0.6/wiki/_wiki-images/energy-env-setup.png" alt="Energy testing environment layout" width="600">
+<img src="https://github.com/crt26/PQC-LEO/wiki/_wiki-images/energy-env-setup.png" alt="Energy testing environment layout" width="600">
 
 How the energy meter is accessed and utilised will differ depending on the specific energy meter being used and the way in which it is set up. For details on how to set up and configure supported energy meters for use with the automated testing scripts, please refer to the [Supported Energy Meters](https://github.com/crt26/PQC-LEO/wiki/Supported-Energy-Meters) page.
 
@@ -79,15 +79,31 @@ Please refer to the following guides for details on how to perform each of the s
 
 - [PQC Computational Energy Usage Testing Guide](https://github.com/crt26/PQC-LEO/wiki/PQC-Computational-Energy-Testing-Guide)
 - [TLS Handshake Energy Usage Testing Guide](https://github.com/crt26/PQC-LEO/wiki/PQC-TLS-Handshake-Energy-Testing-Guide)
-- [TLS Speed Energy Usage Testing Guide](https://github.com/crt26/PQC-LEO/wiki/PQC-TLS-Speed-Energy-Testing-Guide)
+- [TLS Operations Energy Usage Testing Guide](https://github.com/crt26/PQC-LEO/wiki/PQC-TLS-Operations-Energy-Testing-Guide)
 
 Once testing has been completed, the collected energy usage metrics will be available on the collection machine. Please refer to the **Outputted Results** section of the relevant testing guide for details on where the collected energy usage metrics data is stored and how to access it.
 
 ## Advanced Testing Options
 The following advanced testing options can be enabled by passing the relevant command line arguments to the automated testing scripts:
 
+- Baseline Measurement Duration
 - Custom System Performance State Configuration
 - Custom Control Signalling Ports
+
+### Baseline Measurement Duration
+By default, the computational, TLS handshake, and TLS operations energy testing tools will gather a baseline measurement for **60 seconds** before beginning testing. This duration can be configured by passing `--energy-baseline-duration=<TIME>` when calling the testing machine script. The specified duration must be a positive whole number of seconds. No additional flag is required on the collection machine, as it will continue recording until the testing machine sends the stop signal.
+
+Examples of using this flag to gather a baseline measurement for 120 seconds in each testing category are as follows:
+
+```bash
+./pqc_performance_energy_test.sh --energy-baseline-duration=120
+./pqc_tls_performance_test.sh --enable-energy-testing --energy-baseline-duration=120
+./tls_operations_energy_test.sh --energy-baseline-duration=120
+```
+
+When configuring the baseline duration for TLS handshake energy usage testing, the `--energy-baseline-duration` flag must be passed alongside `--enable-energy-testing` when calling the client machine script. The script will report an error if energy usage testing has not been enabled. The handshake test duration and energy meter polling interval are configured separately.
+
+The baseline measurement duration can also be configured when using the standalone `comp_energy_tester` tool. Please refer to the [Computational Energy Tester Tool Usage Guide](https://github.com/crt26/PQC-LEO/wiki/Computational-Energy-Tool-Usage#configuring-the-baseline-duration) page for further information on using this functionality.
 
 ### Custom System Performance State Configuration
 By default, the testing scripts will automatically configure the system performance state for energy usage testing, which includes setting the CPU performance to maximum and selecting a specific target CPU core for testing processes. However, it is possible to manually configure the system performance state settings by passing the `--use-custom-sys-state` flag to the testing script and configuring the desired settings when prompted. This allows for more granular control over the system performance state settings during energy usage testing, which can be useful for testing under different system performance conditions.
@@ -114,5 +130,5 @@ An example of using this flag when launching the testing script is as follows:
 - [Integrating New Energy Meters](https://github.com/crt26/PQC-LEO/wiki/Integrating-New-Energy-Meter-Support)
 - [Supported Algorithms](https://github.com/crt26/PQC-LEO/wiki/Algorithm-Support-Overview)
 - [Project Tools](https://github.com/crt26/PQC-LEO/wiki/Project-Tools)
-- [Comp Energy Usage Tester Tool Guide](https://github.com/crt26/PQC-LEO/wiki/Computational-Energy-Usage-Tool-Usage)
+- [Comp Energy Usage Tester Tool Guide](https://github.com/crt26/PQC-LEO/wiki/Computational-Energy-Tool-Usage)
 - [Energy Collector Tool Guide](https://github.com/crt26/PQC-LEO/wiki/Energy-Usage-Collector-Tools-Usage)

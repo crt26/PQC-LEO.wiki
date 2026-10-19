@@ -21,7 +21,7 @@ Whilst a significant number of these scheme variations cannot be used in TLS han
 With native support of various PQC algorithms in OpenSSL 4.0.3, the OQS-Provider automatically disables its implementations of overlapping algorithms (e.g., ML-KEM, ML-DSA, SLH-DSA) to prevent provider conflicts during initialisation. For more information, see the relevant OQS-Provider documentation below.
 
 #### Supported Algorithms for Energy Usage Testing
-All algorithms supported for TLS handshake testing are also supported for the corresponding TLS handshake energy test. Algorithms covered by TLS speed testing are also evaluated by the separate TLS operations energy test, subject to the encoder-related exceptions listed above.
+All algorithms supported for TLS handshake testing are also supported for the corresponding TLS handshake energy test. Algorithms covered by TLS speed testing are also evaluated by the separate TLS operations energy test, subject to the encoder-related exclusions documented in [OpenSSL Algorithm Support](https://github.com/crt26/PQC-LEO/wiki/OpenSSL-Algorithm-Support#supported-algorithms-for-energy-usage-evaluations).
 
 ### Additional Information
 For further details on algorithm support, compatibility, or enabling OQS-Provider algorithms supported by PQC-LEO that are disabled by default, see:

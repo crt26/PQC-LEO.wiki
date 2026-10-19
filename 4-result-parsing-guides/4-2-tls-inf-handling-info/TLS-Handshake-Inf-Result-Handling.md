@@ -49,5 +49,5 @@ Please keep this difference in mind when developing scripts that interact with P
 
 Additional information on how parsed results are structured can be found in the following documentation:
 
-- [Performance Metrics Guide](../performance_results/performance_metrics_guide.md)  
-- [TLS Handshake Testing Section](../performance_results/performance_metrics_guide.md#tls-handshake-testing)
+- [Performance Metrics Guide](https://github.com/crt26/PQC-LEO/wiki/Performance-Metrics-Guide)
+- [TLS Handshake Testing Section](https://github.com/crt26/PQC-LEO/wiki/PQC-TLS-Performance-Metrics#tls-handshake-testing)

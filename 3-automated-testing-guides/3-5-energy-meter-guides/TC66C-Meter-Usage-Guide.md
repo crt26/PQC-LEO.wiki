@@ -24,7 +24,7 @@ A copy of the user manual and product data sheet for the TC66C device can be fou
 - [TC66C User Manual](https://joy-it.net/files/files/Produkte/JT-TC66C/JT-TC66C-Manual-20201023.pdf)
 - [TC66C Product Data Sheet](https://joy-it.net/files/files/Produkte/JT-TC66C/JT-TC66C_Datasheet_2021-06-30.pdf)
 
-<img src="https://github.com/crt26/pqc-leo-v0.6/wiki/_wiki-images/tc66c-device-image.png" alt="TC66C Device Image" width="400">
+<img src="https://github.com/crt26/PQC-LEO/wiki/_wiki-images/tc66c-device-image.png" alt="TC66C Device Image" width="400">
 
 ### Device Specifications
 The TC66C has the following specifications as provided by the manufacturer:
@@ -63,12 +63,12 @@ Once the device has been properly connected and configured, the user can return 
 ### General Environment Layout
 The General environment setup for using the TC66C device for automated energy testing is as follows:
 
-<img src="https://github.com/crt26/pqc-leo-v0.6/wiki/_wiki-images/energy-env-setup.png" alt="Energy testing environment layout" width="600">
+<img src="https://github.com/crt26/PQC-LEO/wiki/_wiki-images/energy-env-setup.png" alt="Energy testing environment layout" width="600">
 
 ### TC66C Device Connection Layout
 To utilise the TC66C device for the automated energy testing, the device must be connected to the collection machine and the testing machine in the following manner:
 
-<img src="https://github.com/crt26/pqc-leo-v0.6/wiki/_wiki-images/tc66c_usb_connects.png" alt="TC66C Device USB Connection Layout" width="700">
+<img src="https://github.com/crt26/PQC-LEO/wiki/_wiki-images/tc66c_usb_connects.png" alt="TC66C Device USB Connection Layout" width="700">
 
 Where:
 - **USB-1 (USB-C)** - is connected to the testing device, and is used to provide power to the testing device using the power coming from the power source on USB-3, with the TC66C device measuring the energy consumption between USB-1 and USB-3.
@@ -82,7 +82,7 @@ Whilst the TC66C device supports Bluetooth wireless communication, PQC-LEO does 
 ### TC66C Power Switch Power Delivery (PD) Switch Configuration
 The TC66C device supports configuring how it is powered and how it handles USB-C Power Delivery (PD). This functionality is controlled by two physical switches on the device and should be configured before starting an automated energy usage test.
 
-<img src="https://github.com/crt26/pqc-leo-v0.6/wiki/_wiki-images/tc66c_switches.png" alt="TC66C Switch Configuration" width="600">
+<img src="https://github.com/crt26/PQC-LEO/wiki/_wiki-images/tc66c_switches.png" alt="TC66C Switch Configuration" width="600">
 
 *^Image taken from the [TC66C User Manual](https://joy-it.net/files/files/Produkte/JT-TC66C/JT-TC66C-Manual-20201023.pdf)*
 

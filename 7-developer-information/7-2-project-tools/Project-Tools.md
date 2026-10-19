@@ -5,5 +5,5 @@ This documentation does not provide detailed instructions on the usage of these 
 
 The included tools within PQC-LEO are as follows:
 
-- [Computational Energy Usage Testing Tool](https://github.com/crt26/PQC-LEO/wiki/Computational-Energy-Testing-Tool)
+- [Computational Energy Usage Testing Tool](https://github.com/crt26/PQC-LEO/wiki/Computational-Energy-Usage-Testing-Tool)
 - [Energy Usage Collector Tools](https://github.com/crt26/PQC-LEO/wiki/Energy-Usage-Collector-Tools)

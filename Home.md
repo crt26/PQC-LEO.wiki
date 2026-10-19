@@ -54,7 +54,7 @@ If you need further assistance, feel free to post a question or topic in the [Di
   - [OQS-Provider Algorithm Support](https://github.com/crt26/PQC-LEO/wiki/OQS-Provider-Algorithm-Support)
 
 ### Project Tools Usage Guides
-- [Computational Energy Usage Tool Usage](https://github.com/crt26/PQC-LEO/wiki/Computational-Energy-Usage-Tool-Usage)
+- [Computational Energy Usage Tool Usage](https://github.com/crt26/PQC-LEO/wiki/Computational-Energy-Tool-Usage)
 - [Energy Usage Collector Tools Usage](https://github.com/crt26/PQC-LEO/wiki/Energy-Usage-Collector-Tools-Usage)
 
 ### Developer Information
@@ -68,7 +68,7 @@ If you need further assistance, feel free to post a question or topic in the [Di
   - [Energy Usage Testing Scripts](https://github.com/crt26/PQC-LEO/wiki/Automated-Energy-Usage-Testing-Scripts)
   - [Performance Data Parsing Scripts](https://github.com/crt26/PQC-LEO/wiki/Performance-Data-Parsing-Scripts)
 - [Project Tools](https://github.com/crt26/PQC-LEO/wiki/Project-Tools)
-  - [Computational Energy Testing Tool](https://github.com/crt26/PQC-LEO/wiki/Computational-Energy-Testing-Tool)
+  - [Computational Energy Testing Tool](https://github.com/crt26/PQC-LEO/wiki/Computational-Energy-Usage-Testing-Tool)
   - [Energy Usage Collector Tools](https://github.com/crt26/PQC-LEO/wiki/Energy-Usage-Collector-Tools)
 - [Energy Collector Tool API's Reference](https://github.com/crt26/PQC-LEO/wiki/Energy-Collector-Tool-APIs-Reference)
   - [Controller API](https://github.com/crt26/PQC-LEO/wiki/Controller-API)

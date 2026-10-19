@@ -17,7 +17,7 @@ The `libcontroller_api.a` and `libmeter_api.a` libraries are produced by the ene
 
 Detailed usage instructions for the computational energy usage testing tool can be found in the wiki page:
 
-[Computational Energy Usage Testing Guide](https://github.com/crt26/PQC-LEO/wiki/Computational-Energy-Usage-Tool-Usage)
+[Computational Energy Usage Testing Guide](https://github.com/crt26/PQC-LEO/wiki/Computational-Energy-Tool-Usage)
 
 ## comp_energy_tester.h
 This header file contains the function declarations for the computational energy usage testing tool, as well as the necessary includes and definitions required for the implementation of the tool. The functions declared are only used within the comp_energy_tester.c source file, and are not intended to be used outside of the context of the computational energy usage testing tool.
@@ -27,8 +27,9 @@ This program implements the PQC-LEO computational energy usage benchmarking tool
 
 The program accepts the following command line arguments:
 
-| **Argument Shorthand** | **Argument Longhand**            | **Functionality**                                                                |
-|------------------------|----------------------------------|----------------------------------------------------------------------------------|
-| `-c`                   | `--use-custom-net-control-ports` | Use custom network control ports for energy testing control signalling           |
-| `-s`                   | `--skip-welcome-message`         | Skip the welcome message on startup (useful for automated calling of the script) |
-| `-h`                   | `--help`                         | Display the help message                                                         |
+| **Argument Shorthand** | **Argument Longhand**               | **Functionality**                                                                            |
+|------------------------|-------------------------------------|----------------------------------------------------------------------------------------------|
+| `-c`                   | `--use-custom-net-control-ports`    | Use custom network control ports for energy testing control signalling                       |
+| `-b <TIME>`            | `--energy-baseline-duration=<TIME>` | Set the energy baseline measurement duration in positive whole seconds (default: 60 seconds) |
+| `-s`                   | `--skip-welcome-message`            | Skip the welcome message on startup (useful for automated calling of the script)             |
+| `-h`                   | `--help`                            | Display the help message                                                                     |
